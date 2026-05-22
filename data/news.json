@@ -1,0 +1,104 @@
+{
+    "news": [
+        {
+            "id": 1,
+            "titulo": "Brasil confirma lista final para a Copa do Mundo 2026",
+            "categoria": "Seleção Brasileira",
+            "imagem": "brasil_convocacao.jpg",
+            "resumo": "Fernando Diniz anuncia os 26 jogadores que representarão o Brasil no Mundial 2026 nos Estados Unidos.",
+            "conteudo": "O técnico da Seleção Brasileira, Fernando Diniz, confirmou nesta terça-feira a lista definitiva dos 26 jogadores que defenderão o Brasil na Copa do Mundo FIFA 2026. Entre as principais surpresas estão a presença de jovens promessas e a manutenção da base experiente que levou o Brasil ao hexacampeonato em 2022. O grupo tem média de idade de 26,7 anos e reúne jogadores dos principais campeonatos europeus.",
+            "data": "2026-05-15",
+            "destaque": true
+        },
+        {
+            "id": 2,
+            "titulo": "Argentina busca bicampeonato histórico",
+            "categoria": "Seleção Argentina",
+            "imagem": "argentina_treino.jpg",
+            "resumo": "Com Messi em sua última Copa, a Argentina sonha em repetir o feito de 2022 e se tornar bicampeã.",
+            "conteudo": "A Seleção Argentina iniciou sua preparação final para a Copa do Mundo 2026 com o objetivo de conquistar um feito histórico: o bicampeonato consecutivo. Com Lionel Messi confirmado como o grande astro e capitão do time, Lionel Scaloni montou um elenco equilibrado que mistura a experiência dos campeões de 2022 com o sangue novo de jovens talentosos. A Argentina estreia contra o Marrocos em 11 de junho.",
+            "data": "2026-05-14",
+            "destaque": true
+        },
+        {
+            "id": 3,
+            "titulo": "França aposta em renovação para reconquistar o trono",
+            "categoria": "Seleção Francesa",
+            "imagem": "franca_time.jpg",
+            "resumo": "Didier Deschamps aposta em uma equipe renovada para buscar o tricampeonato mundial.",
+            "conteudo": "A França chega à Copa do Mundo 2026 com uma equipe renovada mas ainda com a marca de Didier Deschamps no comando. Após a derrota na final de 2022 para a Argentina, os franceses buscam reconquistar o título mundial. Com Mbappé como principal estrela e uma nova geração de talentos emergindo, a França é uma das grandes favoritas ao título.",
+            "data": "2026-05-13",
+            "destaque": false
+        },
+        {
+            "id": 4,
+            "titulo": "Estados Unidos sonham com surpresa em casa",
+            "categoria": "Seleção Americana",
+            "imagem": "usa_time.jpg",
+            "resumo": "Como anfitriões, os Estados Unidos buscam seu melhor resultado em Copas do Mundo.",
+            "conteudo": "A Seleção Americana vive um momento especial com a Copa do Mundo sendo disputada em casa. Sob o comando de Gregg Berhalter, o time tem uma geração talentosa com jogadores atuando nas principais ligas europeias. Com o apoio da torcida local, os EUA sonham em superar seu melhor resultado histórico e chegar às quartas de final pela primeira vez desde 2002.",
+            "data": "2026-05-12",
+            "destaque": false
+        },
+        {
+            "id": 5,
+            "titulo": "Portugal vai em busca do título inédito",
+            "categoria": "Seleção Portuguesa",
+            "imagem": "portugal_time.jpg",
+            "resumo": "Com Cristiano Ronaldo em sua última Copa, Portugal nunca teve tanta chance de ser campeã.",
+            "conteudo": "Portugal chega à Copa do Mundo 2026 com talvez a melhor geração de sua história. Com Cristiano Ronaldo declarando que esta será sua última Copa, e com uma equipe recheada de talentos como Bruno Fernandes, Bernardo Silva e João Félix, os portugueses nunca tiveram tantas chances de conquistar seu primeiro título mundial. Sob o comando de Roberto Martínez, Portugal é uma das grandes candidatas ao título.",
+            "data": "2026-05-11",
+            "destaque": false
+        },
+        {
+            "id": 6,
+            "titulo": "Alemanha busca redenção após fracassos recentes",
+            "categoria": "Seleção Alemã",
+            "imagem": "alemanha_time.jpg",
+            "resumo": "A Alemanha quer esquecer as decepções recentes e voltar a brigar pelo título.",
+            "conteudo": "A Alemanha chega à Copa do Mundo 2026 com a missão de redenção. Após as decepções em 2018 e 2022, quando foi eliminada ainda na fase de grupos, a seleção alemã se renovou sob o comando de Hansi Flick. Com jovens talentos como Jamal Musiala e Florian Wirtz se juntando à experiência de Manuel Neuer e Thomas Müller, a Alemanha busca seu quinto título mundial.",
+            "data": "2026-05-10",
+            "destaque": false
+        },
+        {
+            "id": 7,
+            "titulo": "Espanha aposta no toque de bola para reconquistar o topo",
+            "categoria": "Seleção Espanhola",
+            "imagem": "espanha_time.jpg",
+            "resumo": "Com Pedri e Gavi como protagonistas, a Espanha mantém seu estilo característico.",
+            "conteudo": "A Espanha continua apostando em seu estilo característico de posse de bola e toque refinado para buscar seu segundo título mundial. Com a dupla de jovens talentos Pedri e Gavi no meio-campo, e com a experiência de jogadores como Jordi Alba e Sergio Busquets, a Roja comandada por Luis de la Fuente é uma das equipes mais técnicas do torneio.",
+            "data": "2026-05-09",
+            "destaque": false
+        },
+        {
+            "id": 8,
+            "titulo": "Inglaterra sonha em encerrar jejum de 60 anos",
+            "categoria": "Seleção Inglesa",
+            "imagem": "inglaterra_time.jpg",
+            "resumo": "Com uma geração dourada, a Inglaterra nunca teve tanta chance de ser campeã.",
+            "conteudo": "A Inglaterra chega à Copa do Mundo 2026 com talvez a melhor geração de sua história. Com Harry Kane como capitão e artilheiro, e com jovens talentos como Jude Bellingham e Bukayo Saka brilhando, os Three Lions nunca tiveram tantas chances de encerrar um jejum que dura desde 1966. Sob o comando de Gareth Southgate, a Inglaterra é uma das grandes favoritas ao título.",
+            "data": "2026-05-08",
+            "destaque": false
+        },
+        {
+            "id": 9,
+            "titulo": "Marrocos quer repetir histórica campanha de 2022",
+            "categoria": "Seleção Marroquina",
+            "imagem": "marrocos_time.jpg",
+            "resumo": "Os campeões africanos buscam se tornar a primeira seleção do continente a chegar à final.",
+            "conteudo": "Marrocos chega à Copa do Mundo 2026 com o status de herói continental após a campanha histórica de 2022, quando se tornou a primeira seleção africana a chegar às semifinais. Com a base daquela equipe mantida e com jogadores como Hakim Ziyech e Achraf Hakimi em seu auge, os Leões do Atlas sonham em ir além e se tornar a primeira equipe africana a disputar uma final de Copa do Mundo.",
+            "data": "2026-05-07",
+            "destaque": false
+        },
+        {
+            "id": 10,
+            "titulo": "Uruguai de Bielsa é a grande aposta surpresa",
+            "categoria": "Seleção Uruguaia",
+            "imagem": "uruguai_time.jpg",
+            "resumo": "Sob o comando de Marcelo Bielsa, o Uruguai pode surpreender no Mundial.",
+            "conteudo": "O Uruguai chega à Copa do Mundo 2026 com um fator surpresa sob o comando de Marcelo Bielsa. Com uma equipe que mistura a experiência veteranos como Luis Suárez e Diego Godín com o sangue novo de jovens talentos como Federico Valverde, a Celeste pode surpreender muitos no torneio. Bielsa implementou um estilo intenso e ofensivo que pode complicar a vida de qualquer adversário.",
+            "data": "2026-05-06",
+            "destaque": false
+        }
+    ]
+}

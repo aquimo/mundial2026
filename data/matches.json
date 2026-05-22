@@ -1,0 +1,292 @@
+{
+    "matches": [
+        {
+            "id": 1,
+            "equipa_casa": 12,
+            "equipa_fora": 18,
+            "data": "2026-06-11",
+            "hora": "15:00",
+            "estadio_id": 1,
+            "status": "agendado",
+            "resultado": {
+                "casa": null,
+                "fora": null
+            },
+            "estatisticas": {
+                "posse_bola_casa": 0,
+                "posse_bola_fora": 0,
+                "remates_casa": 0,
+                "remates_fora": 0,
+                "cantos_casa": 0,
+                "cantos_fora": 0,
+                "faltas_casa": 0,
+                "faltas_fora": 0
+            },
+            "eventos": []
+        },
+        {
+            "id": 2,
+            "equipa_casa": 13,
+            "equipa_fora": 5,
+            "data": "2026-06-11",
+            "hora": "18:00",
+            "estadio_id": 2,
+            "status": "agendado",
+            "resultado": {
+                "casa": null,
+                "fora": null
+            },
+            "estatisticas": {
+                "posse_bola_casa": 0,
+                "posse_bola_fora": 0,
+                "remates_casa": 0,
+                "remates_fora": 0,
+                "cantos_casa": 0,
+                "cantos_fora": 0,
+                "faltas_casa": 0,
+                "faltas_fora": 0
+            },
+            "eventos": []
+        },
+        {
+            "id": 3,
+            "equipa_casa": 1,
+            "equipa_fora": 15,
+            "data": "2026-06-11",
+            "hora": "21:00",
+            "estadio_id": 3,
+            "status": "agendado",
+            "resultado": {
+                "casa": null,
+                "fora": null
+            },
+            "estatisticas": {
+                "posse_bola_casa": 0,
+                "posse_bola_fora": 0,
+                "remates_casa": 0,
+                "remates_fora": 0,
+                "cantos_casa": 0,
+                "cantos_fora": 0,
+                "faltas_casa": 0,
+                "faltas_fora": 0
+            },
+            "eventos": []
+        },
+        {
+            "id": 4,
+            "equipa_casa": 2,
+            "equipa_fora": 20,
+            "data": "2026-06-12",
+            "hora": "15:00",
+            "estadio_id": 4,
+            "status": "agendado",
+            "resultado": {
+                "casa": null,
+                "fora": null
+            },
+            "estatisticas": {
+                "posse_bola_casa": 0,
+                "posse_bola_fora": 0,
+                "remates_casa": 0,
+                "remates_fora": 0,
+                "cantos_casa": 0,
+                "cantos_fora": 0,
+                "faltas_casa": 0,
+                "faltas_fora": 0
+            },
+            "eventos": []
+        },
+        {
+            "id": 5,
+            "equipa_casa": 6,
+            "equipa_fora": 19,
+            "data": "2026-06-12",
+            "hora": "18:00",
+            "estadio_id": 5,
+            "status": "agendado",
+            "resultado": {
+                "casa": null,
+                "fora": null
+            },
+            "estatisticas": {
+                "posse_bola_casa": 0,
+                "posse_bola_fora": 0,
+                "remates_casa": 0,
+                "remates_fora": 0,
+                "cantos_casa": 0,
+                "cantos_fora": 0,
+                "faltas_casa": 0,
+                "faltas_fora": 0
+            },
+            "eventos": []
+        },
+        {
+            "id": 6,
+            "equipa_casa": 3,
+            "equipa_fora": 9,
+            "data": "2026-06-12",
+            "hora": "21:00",
+            "estadio_id": 6,
+            "status": "agendado",
+            "resultado": {
+                "casa": null,
+                "fora": null
+            },
+            "estatisticas": {
+                "posse_bola_casa": 0,
+                "posse_bola_fora": 0,
+                "remates_casa": 0,
+                "remates_fora": 0,
+                "cantos_casa": 0,
+                "cantos_fora": 0,
+                "faltas_casa": 0,
+                "faltas_fora": 0
+            },
+            "eventos": []
+        },
+        {
+            "id": 7,
+            "equipa_casa": 4,
+            "equipa_fora": 10,
+            "data": "2026-06-13",
+            "hora": "15:00",
+            "estadio_id": 7,
+            "status": "agendado",
+            "resultado": {
+                "casa": null,
+                "fora": null
+            },
+            "estatisticas": {
+                "posse_bola_casa": 0,
+                "posse_bola_fora": 0,
+                "remates_casa": 0,
+                "remates_fora": 0,
+                "cantos_casa": 0,
+                "cantos_fora": 0,
+                "faltas_casa": 0,
+                "faltas_fora": 0
+            },
+            "eventos": []
+        },
+        {
+            "id": 8,
+            "equipa_casa": 7,
+            "equipa_fora": 11,
+            "data": "2026-06-13",
+            "hora": "18:00",
+            "estadio_id": 8,
+            "status": "agendado",
+            "resultado": {
+                "casa": null,
+                "fora": null
+            },
+            "estatisticas": {
+                "posse_bola_casa": 0,
+                "posse_bola_fora": 0,
+                "remates_casa": 0,
+                "remates_fora": 0,
+                "cantos_casa": 0,
+                "cantos_fora": 0,
+                "faltas_casa": 0,
+                "faltas_fora": 0
+            },
+            "eventos": []
+        },
+        {
+            "id": 9,
+            "equipa_casa": 8,
+            "equipa_fora": 16,
+            "data": "2026-06-13",
+            "hora": "21:00",
+            "estadio_id": 9,
+            "status": "agendado",
+            "resultado": {
+                "casa": null,
+                "fora": null
+            },
+            "estatisticas": {
+                "posse_bola_casa": 0,
+                "posse_bola_fora": 0,
+                "remates_casa": 0,
+                "remates_fora": 0,
+                "cantos_casa": 0,
+                "cantos_fora": 0,
+                "faltas_casa": 0,
+                "faltas_fora": 0
+            },
+            "eventos": []
+        },
+        {
+            "id": 10,
+            "equipa_casa": 14,
+            "equipa_fora": 17,
+            "data": "2026-06-14",
+            "hora": "15:00",
+            "estadio_id": 10,
+            "status": "agendado",
+            "resultado": {
+                "casa": null,
+                "fora": null
+            },
+            "estatisticas": {
+                "posse_bola_casa": 0,
+                "posse_bola_fora": 0,
+                "remates_casa": 0,
+                "remates_fora": 0,
+                "cantos_casa": 0,
+                "cantos_fora": 0,
+                "faltas_casa": 0,
+                "faltas_fora": 0
+            },
+            "eventos": []
+        },
+        {
+            "id": 11,
+            "equipa_casa": 21,
+            "equipa_fora": 22,
+            "data": "2026-06-14",
+            "hora": "18:00",
+            "estadio_id": 11,
+            "status": "agendado",
+            "resultado": {
+                "casa": null,
+                "fora": null
+            },
+            "estatisticas": {
+                "posse_bola_casa": 0,
+                "posse_bola_fora": 0,
+                "remates_casa": 0,
+                "remates_fora": 0,
+                "cantos_casa": 0,
+                "cantos_fora": 0,
+                "faltas_casa": 0,
+                "faltas_fora": 0
+            },
+            "eventos": []
+        },
+        {
+            "id": 12,
+            "equipa_casa": 23,
+            "equipa_fora": 24,
+            "data": "2026-06-14",
+            "hora": "21:00",
+            "estadio_id": 12,
+            "status": "agendado",
+            "resultado": {
+                "casa": null,
+                "fora": null
+            },
+            "estatisticas": {
+                "posse_bola_casa": 0,
+                "posse_bola_fora": 0,
+                "remates_casa": 0,
+                "remates_fora": 0,
+                "cantos_casa": 0,
+                "cantos_fora": 0,
+                "faltas_casa": 0,
+                "faltas_fora": 0
+            },
+            "eventos": []
+        }
+    ]
+}

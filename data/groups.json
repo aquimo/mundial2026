@@ -1,0 +1,436 @@
+{
+    "groups": [
+        {
+            "grupo": "A",
+            "selecoes": [12, 18, 2, 20],
+            "tabela": [
+                {
+                    "selecao_id": 12,
+                    "selecao_nome": "Estados Unidos",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 18,
+                    "selecao_nome": "Marrocos",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 2,
+                    "selecao_nome": "Argentina",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 20,
+                    "selecao_nome": "Tunísia",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                }
+            ]
+        },
+        {
+            "grupo": "B",
+            "selecoes": [13, 5, 17, 14],
+            "tabela": [
+                {
+                    "selecao_id": 13,
+                    "selecao_nome": "México",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 5,
+                    "selecao_nome": "Espanha",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 17,
+                    "selecao_nome": "Austrália",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 14,
+                    "selecao_nome": "Canadá",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                }
+            ]
+        },
+        {
+            "grupo": "C",
+            "selecoes": [6, 19, 3, 9],
+            "tabela": [
+                {
+                    "selecao_id": 6,
+                    "selecao_nome": "Inglaterra",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 19,
+                    "selecao_nome": "Senegal",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 3,
+                    "selecao_nome": "França",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 9,
+                    "selecao_nome": "Países Baixos",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                }
+            ]
+        },
+        {
+            "grupo": "D",
+            "selecoes": [20, 10, 4, 9],
+            "tabela": [
+                {
+                    "selecao_id": 20,
+                    "selecao_nome": "Tunísia",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 10,
+                    "selecao_nome": "Croácia",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 4,
+                    "selecao_nome": "Alemanha",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 9,
+                    "selecao_nome": "Países Baixos",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                }
+            ]
+        },
+        {
+            "grupo": "E",
+            "selecoes": [21, 22, 4, 10],
+            "tabela": [
+                {
+                    "selecao_id": 21,
+                    "selecao_nome": "Nigéria",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 22,
+                    "selecao_nome": "Gana",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 4,
+                    "selecao_nome": "Alemanha",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 10,
+                    "selecao_nome": "Croácia",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                }
+            ]
+        },
+        {
+            "grupo": "F",
+            "selecoes": [7, 11, 22, 21],
+            "tabela": [
+                {
+                    "selecao_id": 7,
+                    "selecao_nome": "Portugal",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 11,
+                    "selecao_nome": "Bélgica",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 22,
+                    "selecao_nome": "Gana",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 21,
+                    "selecao_nome": "Nigéria",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                }
+            ]
+        },
+        {
+            "grupo": "G",
+            "selecoes": [1, 15, 23, 13],
+            "tabela": [
+                {
+                    "selecao_id": 1,
+                    "selecao_nome": "Brasil",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 15,
+                    "selecao_nome": "Japão",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 23,
+                    "selecao_nome": "Arábia Saudita",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 13,
+                    "selecao_nome": "México",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                }
+            ]
+        },
+        {
+            "grupo": "H",
+            "selecoes": [8, 16, 24, 2],
+            "tabela": [
+                {
+                    "selecao_id": 8,
+                    "selecao_nome": "Uruguai",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 16,
+                    "selecao_nome": "Coreia do Sul",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 24,
+                    "selecao_nome": "Irã",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                },
+                {
+                    "selecao_id": 2,
+                    "selecao_nome": "Argentina",
+                    "pontos": 0,
+                    "jogos": 0,
+                    "vitorias": 0,
+                    "empates": 0,
+                    "derrotas": 0,
+                    "golos_marcados": 0,
+                    "golos_sofridos": 0,
+                    "saldo": 0
+                }
+            ]
+        }
+    ]
+}

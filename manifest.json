@@ -1,0 +1,160 @@
+{
+  "name": "Mundial 2026",
+  "short_name": "Mundial2026",
+  "description": "Acompanhe tudo sobre a Copa do Mundo FIFA 2026",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#2c3e50",
+  "theme_color": "#3498db",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "pt-BR",
+  "categories": ["sports", "news", "entertainment"],
+  "icons": [
+    {
+      "src": "/assets/icons/icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/assets/icons/icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/assets/icons/icon-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/assets/icons/icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/assets/icons/icon-152x152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/assets/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/assets/icons/icon-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/assets/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Jogos de Hoje",
+      "short_name": "Hoje",
+      "description": "Ver jogos do dia",
+      "url": "/calendario?filter=today",
+      "icons": [
+        {
+          "src": "/assets/icons/shortcut-today.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Seleções",
+      "short_name": "Times",
+      "description": "Ver todas as seleções",
+      "url": "/times",
+      "icons": [
+        {
+          "src": "/assets/icons/shortcut-teams.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Tabela",
+      "short_name": "Grupos",
+      "description": "Ver classificação dos grupos",
+      "url": "/grupos",
+      "icons": [
+        {
+          "src": "/assets/icons/shortcut-groups.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Notícias",
+      "short_name": "News",
+      "description": "Ver últimas notícias",
+      "url": "/noticias",
+      "icons": [
+        {
+          "src": "/assets/icons/shortcut-news.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/screenshots/home.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Página inicial com jogos em destaque"
+    },
+    {
+      "src": "/assets/screenshots/mobile.png",
+      "sizes": "375x667",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Versão mobile do aplicativo"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "web+mundial2026",
+      "url": "/handle-protocol?url=%s"
+    }
+  ],
+  "file_handlers": [],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "images",
+          "accept": ["image/*"]
+        }
+      ]
+    }
+  }
+}

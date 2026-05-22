@@ -1,0 +1,724 @@
+{
+    "players": [
+        {
+            "id": 1,
+            "nome": "Vinícius Júnior",
+            "selecao_id": 1,
+            "posicao": "Atacante",
+            "numero": 7,
+            "idade": 24,
+            "foto": "vini_jr.jpg"
+        },
+        {
+            "id": 2,
+            "nome": "Neymar Jr",
+            "selecao_id": 1,
+            "posicao": "Atacante",
+            "numero": 10,
+            "idade": 32,
+            "foto": "neymar.jpg"
+        },
+        {
+            "id": 3,
+            "nome": "Alisson Becker",
+            "selecao_id": 1,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 31,
+            "foto": "alisson.jpg"
+        },
+        {
+            "id": 4,
+            "nome": "Casemiro",
+            "selecao_id": 1,
+            "posicao": "Volante",
+            "numero": 5,
+            "idade": 31,
+            "foto": "casemiro.jpg"
+        },
+        {
+            "id": 5,
+            "nome": "Lionel Messi",
+            "selecao_id": 2,
+            "posicao": "Atacante",
+            "numero": 10,
+            "idade": 36,
+            "foto": "messi.jpg"
+        },
+        {
+            "id": 6,
+            "nome": "Lautaro Martínez",
+            "selecao_id": 2,
+            "posicao": "Atacante",
+            "numero": 9,
+            "idade": 26,
+            "foto": "lautaro.jpg"
+        },
+        {
+            "id": 7,
+            "nome": "Emiliano Martínez",
+            "selecao_id": 2,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 31,
+            "foto": "dibu_martinez.jpg"
+        },
+        {
+            "id": 8,
+            "nome": "Rodrigo De Paul",
+            "selecao_id": 2,
+            "posicao": "Volante",
+            "numero": 7,
+            "idade": 30,
+            "foto": "de_paul.jpg"
+        },
+        {
+            "id": 9,
+            "nome": "Kylian Mbappé",
+            "selecao_id": 3,
+            "posicao": "Atacante",
+            "numero": 10,
+            "idade": 25,
+            "foto": "mbappe.jpg"
+        },
+        {
+            "id": 10,
+            "nome": "Antoine Griezmann",
+            "selecao_id": 3,
+            "posicao": "Meio-campo",
+            "numero": 7,
+            "idade": 33,
+            "foto": "griezmann.jpg"
+        },
+        {
+            "id": 11,
+            "nome": "Hugo Lloris",
+            "selecao_id": 3,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 37,
+            "foto": "lloris.jpg"
+        },
+        {
+            "id": 12,
+            "nome": "Aurélien Tchouaméni",
+            "selecao_id": 3,
+            "posicao": "Volante",
+            "numero": 8,
+            "idade": 24,
+            "foto": "tchouameni.jpg"
+        },
+        {
+            "id": 13,
+            "nome": "Jamal Musiala",
+            "selecao_id": 4,
+            "posicao": "Meio-campo",
+            "numero": 10,
+            "idade": 21,
+            "foto": "musiala.jpg"
+        },
+        {
+            "id": 14,
+            "nome": "Kai Havertz",
+            "selecao_id": 4,
+            "posicao": "Atacante",
+            "numero": 9,
+            "idade": 25,
+            "foto": "havertz.jpg"
+        },
+        {
+            "id": 15,
+            "nome": "Manuel Neuer",
+            "selecao_id": 4,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 38,
+            "foto": "neuer.jpg"
+        },
+        {
+            "id": 16,
+            "nome": "Joshua Kimmich",
+            "selecao_id": 4,
+            "posicao": "Volante",
+            "numero": 6,
+            "idade": 29,
+            "foto": "kimmich.jpg"
+        },
+        {
+            "id": 17,
+            "nome": "Pedri",
+            "selecao_id": 5,
+            "posicao": "Meio-campo",
+            "numero": 8,
+            "idade": 21,
+            "foto": "pedri.jpg"
+        },
+        {
+            "id": 18,
+            "nome": "Gavi",
+            "selecao_id": 5,
+            "posicao": "Meio-campo",
+            "numero": 6,
+            "idade": 19,
+            "foto": "gavi.jpg"
+        },
+        {
+            "id": 19,
+            "nome": "Unai Simón",
+            "selecao_id": 5,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 26,
+            "foto": "simon.jpg"
+        },
+        {
+            "id": 20,
+            "nome": "Rodri",
+            "selecao_id": 5,
+            "posicao": "Volante",
+            "numero": 16,
+            "idade": 27,
+            "foto": "rodri.jpg"
+        },
+        {
+            "id": 21,
+            "nome": "Harry Kane",
+            "selecao_id": 6,
+            "posicao": "Atacante",
+            "numero": 9,
+            "idade": 30,
+            "foto": "kane.jpg"
+        },
+        {
+            "id": 22,
+            "nome": "Jude Bellingham",
+            "selecao_id": 6,
+            "posicao": "Meio-campo",
+            "numero": 10,
+            "idade": 20,
+            "foto": "bellingham.jpg"
+        },
+        {
+            "id": 23,
+            "nome": "Jordan Pickford",
+            "selecao_id": 6,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 30,
+            "foto": "pickford.jpg"
+        },
+        {
+            "id": 24,
+            "nome": "Declan Rice",
+            "selecao_id": 6,
+            "posicao": "Volante",
+            "numero": 4,
+            "idade": 25,
+            "foto": "rice.jpg"
+        },
+        {
+            "id": 25,
+            "nome": "Cristiano Ronaldo",
+            "selecao_id": 7,
+            "posicao": "Atacante",
+            "numero": 7,
+            "idade": 39,
+            "foto": "ronaldo.jpg"
+        },
+        {
+            "id": 26,
+            "nome": "Bruno Fernandes",
+            "selecao_id": 7,
+            "posicao": "Meio-campo",
+            "numero": 8,
+            "idade": 29,
+            "foto": "bruno.jpg"
+        },
+        {
+            "id": 27,
+            "nome": "Diogo Costa",
+            "selecao_id": 7,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 24,
+            "foto": "costa.jpg"
+        },
+        {
+            "id": 28,
+            "nome": "Bernardo Silva",
+            "selecao_id": 7,
+            "posicao": "Meio-campo",
+            "numero": 20,
+            "idade": 29,
+            "foto": "bernardo.jpg"
+        },
+        {
+            "id": 29,
+            "nome": "Luis Suárez",
+            "selecao_id": 8,
+            "posicao": "Atacante",
+            "numero": 9,
+            "idade": 37,
+            "foto": "suarez.jpg"
+        },
+        {
+            "id": 30,
+            "nome": "Federico Valverde",
+            "selecao_id": 8,
+            "posicao": "Meio-campo",
+            "numero": 6,
+            "idade": 25,
+            "foto": "valverde.jpg"
+        },
+        {
+            "id": 31,
+            "nome": "Sergio Rochet",
+            "selecao_id": 8,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 32,
+            "foto": "rochet.jpg"
+        },
+        {
+            "id": 32,
+            "nome": "Rodrigo Bentancur",
+            "selecao_id": 8,
+            "posicao": "Volante",
+            "numero": 15,
+            "idade": 26,
+            "foto": "bentancur.jpg"
+        },
+        {
+            "id": 33,
+            "nome": "Virgil van Dijk",
+            "selecao_id": 9,
+            "posicao": "Zagueiro",
+            "numero": 4,
+            "idade": 32,
+            "foto": "vandijk.jpg"
+        },
+        {
+            "id": 34,
+            "nome": "Frenkie de Jong",
+            "selecao_id": 9,
+            "posicao": "Volante",
+            "numero": 8,
+            "idade": 26,
+            "foto": "dejong.jpg"
+        },
+        {
+            "id": 35,
+            "nome": "Andries Noppert",
+            "selecao_id": 9,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 29,
+            "foto": "noppert.jpg"
+        },
+        {
+            "id": 36,
+            "nome": "Steven Bergwijn",
+            "selecao_id": 9,
+            "posicao": "Atacante",
+            "numero": 11,
+            "idade": 26,
+            "foto": "bergwijn.jpg"
+        },
+        {
+            "id": 37,
+            "nome": "Luka Modrić",
+            "selecao_id": 10,
+            "posicao": "Meio-campo",
+            "numero": 10,
+            "idade": 38,
+            "foto": "modric.jpg"
+        },
+        {
+            "id": 38,
+            "nome": "Ivan Perišić",
+            "selecao_id": 10,
+            "posicao": "Atacante",
+            "numero": 4,
+            "idade": 35,
+            "foto": "perisic.jpg"
+        },
+        {
+            "id": 39,
+            "nome": "Dominik Livaković",
+            "selecao_id": 10,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 28,
+            "foto": "livakovic.jpg"
+        },
+        {
+            "id": 40,
+            "nome": "Joško Gvardiol",
+            "selecao_id": 10,
+            "posicao": "Zagueiro",
+            "numero": 2,
+            "idade": 22,
+            "foto": "gvardiol.jpg"
+        },
+        {
+            "id": 41,
+            "nome": "Kevin De Bruyne",
+            "selecao_id": 11,
+            "posicao": "Meio-campo",
+            "numero": 7,
+            "idade": 33,
+            "foto": "debruyne.jpg"
+        },
+        {
+            "id": 42,
+            "nome": "Romelu Lukaku",
+            "selecao_id": 11,
+            "posicao": "Atacante",
+            "numero": 9,
+            "idade": 30,
+            "foto": "lukaku.jpg"
+        },
+        {
+            "id": 43,
+            "nome": "Thibaut Courtois",
+            "selecao_id": 11,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 32,
+            "foto": "courtois.jpg"
+        },
+        {
+            "id": 44,
+            "nome": "Leandro Trossard",
+            "selecao_id": 11,
+            "posicao": "Atacante",
+            "numero": 22,
+            "idade": 29,
+            "foto": "trossard.jpg"
+        },
+        {
+            "id": 45,
+            "nome": "Christian Pulisic",
+            "selecao_id": 12,
+            "posicao": "Atacante",
+            "numero": 10,
+            "idade": 25,
+            "foto": "pulisic.jpg"
+        },
+        {
+            "id": 46,
+            "nome": "Weston McKennie",
+            "selecao_id": 12,
+            "posicao": "Volante",
+            "numero": 8,
+            "idade": 25,
+            "foto": "mckennie.jpg"
+        },
+        {
+            "id": 47,
+            "nome": "Matt Turner",
+            "selecao_id": 12,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 30,
+            "foto": "turner.jpg"
+        },
+        {
+            "id": 48,
+            "nome": "Tyler Adams",
+            "selecao_id": 12,
+            "posicao": "Volante",
+            "numero": 4,
+            "idade": 24,
+            "foto": "adams.jpg"
+        },
+        {
+            "id": 49,
+            "nome": "Hirving Lozano",
+            "selecao_id": 13,
+            "posicao": "Atacante",
+            "numero": 22,
+            "idade": 28,
+            "foto": "lozano.jpg"
+        },
+        {
+            "id": 50,
+            "nome": "Javier 'Chicharito' Hernández",
+            "selecao_id": 13,
+            "posicao": "Atacante",
+            "numero": 14,
+            "idade": 35,
+            "foto": "chicharito.jpg"
+        },
+        {
+            "id": 51,
+            "nome": "Guillermo Ochoa",
+            "selecao_id": 13,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 38,
+            "foto": "ochoa.jpg"
+        },
+        {
+            "id": 52,
+            "nome": "Edson Álvarez",
+            "selecao_id": 13,
+            "posicao": "Volante",
+            "numero": 4,
+            "idade": 26,
+            "foto": "alvarez.jpg"
+        },
+        {
+            "id": 53,
+            "nome": "Alphonso Davies",
+            "selecao_id": 14,
+            "posicao": "Lateral",
+            "numero": 2,
+            "idade": 24,
+            "foto": "davies.jpg"
+        },
+        {
+            "id": 54,
+            "nome": "Jonathan David",
+            "selecao_id": 14,
+            "posicao": "Atacante",
+            "numero": 13,
+            "idade": 24,
+            "foto": "david.jpg"
+        },
+        {
+            "id": 55,
+            "nome": "Milan Borjan",
+            "selecao_id": 14,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 35,
+            "foto": "borjan.jpg"
+        },
+        {
+            "id": 56,
+            "nome": "Stephen Eustáquio",
+            "selecao_id": 14,
+            "posicao": "Volante",
+            "numero": 6,
+            "idade": 26,
+            "foto": "eustaquio.jpg"
+        },
+        {
+            "id": 57,
+            "nome": "Takefusa Kubo",
+            "selecao_id": 15,
+            "posicao": "Atacante",
+            "numero": 11,
+            "idade": 23,
+            "foto": "kubo.jpg"
+        },
+        {
+            "id": 58,
+            "nome": "Wataru Endo",
+            "selecao_id": 15,
+            "posicao": "Volante",
+            "numero": 6,
+            "idade": 30,
+            "foto": "endo.jpg"
+        },
+        {
+            "id": 59,
+            "nome": "Shūichi Gonda",
+            "selecao_id": 15,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 34,
+            "foto": "gonda.jpg"
+        },
+        {
+            "id": 60,
+            "nome": "Kaoru Mitoma",
+            "selecao_id": 15,
+            "posicao": "Atacante",
+            "numero": 9,
+            "idade": 26,
+            "foto": "mitoma.jpg"
+        },
+        {
+            "id": 61,
+            "nome": "Son Heung-min",
+            "selecao_id": 16,
+            "posicao": "Atacante",
+            "numero": 7,
+            "idade": 31,
+            "foto": "son.jpg"
+        },
+        {
+            "id": 62,
+            "nome": "Lee Kang-in",
+            "selecao_id": 16,
+            "posicao": "Meio-campo",
+            "numero": 10,
+            "idade": 22,
+            "foto": "leekangin.jpg"
+        },
+        {
+            "id": 63,
+            "nome": "Kim Seung-gyu",
+            "selecao_id": 16,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 33,
+            "foto": "kimseunggyu.jpg"
+        },
+        {
+            "id": 64,
+            "nome": "Hwang Hee-chan",
+            "selecao_id": 16,
+            "posicao": "Atacante",
+            "numero": 18,
+            "idade": 28,
+            "foto": "hwang.jpg"
+        },
+        {
+            "id": 65,
+            "nome": "Achraf Hakimi",
+            "selecao_id": 18,
+            "posicao": "Lateral",
+            "numero": 2,
+            "idade": 25,
+            "foto": "hakimi.jpg"
+        },
+        {
+            "id": 66,
+            "nome": "Hakim Ziyech",
+            "selecao_id": 18,
+            "posicao": "Meio-campo",
+            "numero": 7,
+            "idade": 30,
+            "foto": "ziyech.jpg"
+        },
+        {
+            "id": 67,
+            "nome": "Yassine Bounou",
+            "selecao_id": 18,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 33,
+            "foto": "bounou.jpg"
+        },
+        {
+            "id": 68,
+            "nome": "Youssef En-Nesyri",
+            "selecao_id": 18,
+            "posicao": "Atacante",
+            "numero": 19,
+            "idade": 26,
+            "foto": "ennesyri.jpg"
+        },
+        {
+            "id": 69,
+            "nome": "Mohamed Salah",
+            "selecao_id": 19,
+            "posicao": "Atacante",
+            "numero": 10,
+            "idade": 31,
+            "foto": "salah.jpg"
+        },
+        {
+            "id": 70,
+            "nome": "Sadio Mané",
+            "selecao_id": 19,
+            "posicao": "Atacante",
+            "numero": 18,
+            "idade": 32,
+            "foto": "mane.jpg"
+        },
+        {
+            "id": 71,
+            "nome": "Édouard Mendy",
+            "selecao_id": 19,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 32,
+            "foto": "mendy.jpg"
+        },
+        {
+            "id": 72,
+            "nome": "Kalidou Koulibaly",
+            "selecao_id": 19,
+            "posicao": "Zagueiro",
+            "numero": 3,
+            "idade": 33,
+            "foto": "koulibaly.jpg"
+        },
+        {
+            "id": 73,
+            "nome": "Victor Osimhen",
+            "selecao_id": 21,
+            "posicao": "Atacante",
+            "numero": 9,
+            "idade": 25,
+            "foto": "osimhen.jpg"
+        },
+        {
+            "id": 74,
+            "nome": "Wilfred Ndidi",
+            "selecao_id": 21,
+            "posicao": "Volante",
+            "numero": 4,
+            "idade": 27,
+            "foto": "ndidi.jpg"
+        },
+        {
+            "id": 75,
+            "nome": "Francis Uzoho",
+            "selecao_id": 21,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 25,
+            "foto": "uzoho.jpg"
+        },
+        {
+            "id": 76,
+            "nome": "Alex Iwobi",
+            "selecao_id": 21,
+            "posicao": "Meio-campo",
+            "numero": 8,
+            "idade": 28,
+            "foto": "iwobi.jpg"
+        },
+        {
+            "id": 77,
+            "nome": "Salem Al-Dawsari",
+            "selecao_id": 23,
+            "posicao": "Atacante",
+            "numero": 10,
+            "idade": 28,
+            "foto": "aldawsari.jpg"
+        },
+        {
+            "id": 78,
+            "nome": "Saleh Al-Shehri",
+            "selecao_id": 23,
+            "posicao": "Atacante",
+            "numero": 11,
+            "idade": 29,
+            "foto": "alshehri.jpg"
+        },
+        {
+            "id": 79,
+            "nome": "Mohammed Al-Owais",
+            "selecao_id": 23,
+            "posicao": "Goleiro",
+            "numero": 1,
+            "idade": 32,
+            "foto": "alowais.jpg"
+        },
+        {
+            "id": 80,
+            "nome": "Salem Al-Dawsari",
+            "selecao_id": 23,
+            "posicao": "Atacante",
+            "numero": 10,
+            "idade": 28,
+            "foto": "aldawsari.jpg"
+        }
+    ]
+}

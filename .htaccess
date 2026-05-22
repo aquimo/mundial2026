@@ -1,0 +1,9 @@
+# Mundial 2026 - .htaccess MÍNIMO
+# Apenas o essencial para funcionar
+
+# Desabilitar listagem de diretórios
+Options -Indexes
+
+# Páginas de erro
+ErrorDocument 404 /mundial2026/404.php
+ErrorDocument 500 /mundial2026/500.php

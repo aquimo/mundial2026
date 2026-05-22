@@ -1,0 +1,89 @@
+# Robots.txt - Mundial 2026
+# Otimizado para SEO e performance
+
+User-agent: *
+Allow: /
+
+# Priorizar páginas importantes
+Crawl-delay: 1
+
+# Sitemap
+Sitemap: https://mundial2026.com/sitemap.xml
+
+# Bloquear diretórios de sistema
+Disallow: /backend/
+Disallow: /data/
+Disallow: /vendor/
+Disallow: /.git/
+Disallow: /.env
+Disallow: /composer.json
+Disallow: /composer.lock
+
+# Bloquear arquivos desnecessários
+Disallow: /*.json$
+Disallow: /*.log$
+Disallow: /*.sql$
+Disallow: /*.bak$
+Disallow: /*.tmp$
+Disallow: /*.cache$
+
+# Bloquear páginas de admin (quando implementadas)
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /api/admin/
+
+# Permitir busca de imagens para SEO
+Allow: /frontend/assets/images/
+
+# User-agent específicos
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Googlebot-Image
+Allow: /frontend/assets/images/
+
+User-agent: Googlebot-News
+Allow: /news/
+Allow: /match/
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 2
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 2
+
+User-agent: DuckDuckBot
+Allow: /
+Crawl-delay: 1
+
+# Bloquear bots maliciosos
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: BacklinkCrawler
+Disallow: /
+
+# Priorizar crawling de conteúdo importante
+User-agent: *
+Allow: /match/$
+Allow: /team/$
+Allow: /news/$
+Allow: /group/$
+Allow: /stadium/$
+
+# Estatísticas de crawling (para análise)
+# User-agent: *
+# Disallow: /stats/
+# Disallow: /analytics/

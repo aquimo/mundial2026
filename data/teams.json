@@ -1,0 +1,220 @@
+{
+    "teams": [
+        {
+            "id": 1,
+            "nome": "Brasil",
+            "grupo": "G",
+            "treinador": "Fernando Diniz",
+            "titulos_mundial": 5,
+            "logo": "🇧🇷",
+            "descricao": "Seleção brasileira, pentacampeã mundial e maior vencedora da Copa do Mundo."
+        },
+        {
+            "id": 2,
+            "nome": "Argentina",
+            "grupo": "A",
+            "treinador": "Lionel Scaloni",
+            "titulos_mundial": 3,
+            "logo": "🇦🇷",
+            "descricao": "Seleção argentina, tricampeã mundial e atual campeã."
+        },
+        {
+            "id": 3,
+            "nome": "França",
+            "grupo": "D",
+            "treinador": "Didier Deschamps",
+            "titulos_mundial": 2,
+            "logo": "🇫🇷",
+            "descricao": "Seleção francesa, bicampeã mundial e vice-campeã atual."
+        },
+        {
+            "id": 4,
+            "nome": "Alemanha",
+            "grupo": "E",
+            "treinador": "Hansi Flick",
+            "titulos_mundial": 4,
+            "logo": "🇩🇪",
+            "descricao": "Seleção alemã, tetracampeã mundial e uma das maiores potências do futebol."
+        },
+        {
+            "id": 5,
+            "nome": "Espanha",
+            "grupo": "B",
+            "treinador": "Luis de la Fuente",
+            "titulos_mundial": 1,
+            "logo": "🇪🇸",
+            "descricao": "Seleção espanhola, campeã mundial em 2010 e conhecida pelo seu estilo posse de bola."
+        },
+        {
+            "id": 6,
+            "nome": "Inglaterra",
+            "grupo": "C",
+            "treinador": "Gareth Southgate",
+            "titulos_mundial": 1,
+            "logo": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+            "descricao": "Seleção inglesa, campeã mundial em 1966 e grande potência europeia."
+        },
+        {
+            "id": 7,
+            "nome": "Portugal",
+            "grupo": "F",
+            "treinador": "Roberto Martínez",
+            "titulos_mundial": 0,
+            "logo": "🇵🇹",
+            "descricao": "Seleção portuguesa, campeã europeia e com grande talento individual."
+        },
+        {
+            "id": 8,
+            "nome": "Uruguai",
+            "grupo": "H",
+            "treinador": "Marcelo Bielsa",
+            "titulos_mundial": 2,
+            "logo": "🇺🇾",
+            "descricao": "Seleção uruguaia, bicampeã mundial e primeira campeã da história."
+        },
+        {
+            "id": 9,
+            "nome": "Países Baixos",
+            "grupo": "D",
+            "treinador": "Ronald Koeman",
+            "titulos_mundial": 0,
+            "logo": "🇳🇱",
+            "descricao": "Seleção holandesa, conhecida pelo futebol ofensivo e grandes gerações."
+        },
+        {
+            "id": 10,
+            "nome": "Croácia",
+            "grupo": "E",
+            "treinador": "Zlatko Dalić",
+            "titulos_mundial": 0,
+            "logo": "🇭🇷",
+            "descricao": "Seleção croata, vice-campeã mundial em 2018 e grande resistência."
+        },
+        {
+            "id": 11,
+            "nome": "Bélgica",
+            "grupo": "F",
+            "treinador": "Domenico Tedesco",
+            "titulos_mundial": 0,
+            "logo": "🇧🇪",
+            "descricao": "Seleção belga, conhecida pela 'Golden Generation' e talento técnico."
+        },
+        {
+            "id": 12,
+            "nome": "Estados Unidos",
+            "grupo": "A",
+            "treinador": "Gregg Berhalter",
+            "titulos_mundial": 0,
+            "logo": "🇺🇸",
+            "descricao": "Seleção americana, anfitriã do Mundial 2026 e em forte ascensão."
+        },
+        {
+            "id": 13,
+            "nome": "México",
+            "grupo": "B",
+            "treinador": "Jaime Lozano",
+            "titulos_mundial": 0,
+            "logo": "🇲🇽",
+            "descricao": "Seleção mexicana, grande potência da CONCACAF e anfitriã do Mundial 2026."
+        },
+        {
+            "id": 14,
+            "nome": "Canadá",
+            "grupo": "C",
+            "treinador": "Jesse Marsch",
+            "titulos_mundial": 0,
+            "logo": "🇨🇦",
+            "descricao": "Seleção canadense, em grande evolução e anfitriã do Mundial 2026."
+        },
+        {
+            "id": 15,
+            "nome": "Japão",
+            "grupo": "G",
+            "treinador": "Hajime Moriyasu",
+            "titulos_mundial": 0,
+            "logo": "🇯🇵",
+            "descricao": "Seleção japonesa, grande potência asiática e conhecida pela disciplina."
+        },
+        {
+            "id": 16,
+            "nome": "Coreia do Sul",
+            "grupo": "H",
+            "treinador": "Jürgen Klinsmann",
+            "titulos_mundial": 0,
+            "logo": "🇰🇷",
+            "descricao": "Seleção sul-coreana, semifinalista em 2002 e grande potência asiática."
+        },
+        {
+            "id": 17,
+            "nome": "Austrália",
+            "grupo": "B",
+            "treinador": "Graham Arnold",
+            "titulos_mundial": 0,
+            "logo": "🇦🇺",
+            "descricao": "Seleção australiana, representante da Oceania e competitiva internacionalmente."
+        },
+        {
+            "id": 18,
+            "nome": "Marrocos",
+            "grupo": "A",
+            "treinador": "Walid Regragui",
+            "titulos_mundial": 0,
+            "logo": "🇲🇦",
+            "descricao": "Seleção marroquina, semifinalista em 2022 e primeira africana a chegar tão longe."
+        },
+        {
+            "id": 19,
+            "nome": "Senegal",
+            "grupo": "C",
+            "treinador": "Aliou Cissé",
+            "titulos_mundial": 0,
+            "logo": "🇸🇳",
+            "descricao": "Seleção senegalesa, campeã africana e com grande força física."
+        },
+        {
+            "id": 20,
+            "nome": "Gana",
+            "grupo": "D",
+            "treinador": "Chris Hughton",
+            "titulos_mundial": 0,
+            "logo": "🇬🇭",
+            "descricao": "Seleção ganesa, grande potência africana e jovem talentosa."
+        },
+        {
+            "id": 21,
+            "nome": "Nigéria",
+            "grupo": "E",
+            "treinador": "José Peseiro",
+            "titulos_mundial": 0,
+            "logo": "🇳🇬",
+            "descricao": "Seleção nigeriana, grande potência africana e com muitos talentos."
+        },
+        {
+            "id": 22,
+            "nome": "Tunísia",
+            "grupo": "F",
+            "treinador": "Jalel Kadri",
+            "titulos_mundial": 0,
+            "logo": "🇹🇳",
+            "descricao": "Seleção tunisiana, competitiva na África e com boa organização."
+        },
+        {
+            "id": 23,
+            "nome": "Arábia Saudita",
+            "grupo": "G",
+            "treinador": "Roberto Mancini",
+            "titulos_mundial": 0,
+            "logo": "🇸🇦",
+            "descricao": "Seleção saudita, grande potência asiática e surpresa em 2022."
+        },
+        {
+            "id": 24,
+            "nome": "Irã",
+            "grupo": "H",
+            "treinador": "Carlos Queiroz",
+            "titulos_mundial": 0,
+            "logo": "🇮🇷",
+            "descricao": "Seleção iraniana, grande potência asiática e competitiva."
+        }
+    ]
+}

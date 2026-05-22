@@ -1,0 +1,375 @@
+# Mundial 2026 - .htaccess Simplificado e Compatível
+# Configurações básicas para WAMP/Apache
+
+# ----------------------------------------------------------------------
+# SEGURANÇA BÁSICA
+# ----------------------------------------------------------------------
+Options -Indexes
+ServerSignature Off
+
+# Proteger arquivos sensíveis
+<Files "^\.">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<FilesMatch "^(config|\.env|\.htaccess|\.git)">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "\.(log|sql|bak|backup|old)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# ----------------------------------------------------------------------
+# REESCRITA DE URL (SEO)
+# ----------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /mundial2026/
+    
+    # Remover index.php da URL
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# ----------------------------------------------------------------------
+# HEADERS DE SEGURANÇA (se mod_headers estiver disponível)
+# ----------------------------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ----------------------------------------------------------------------
+# COMPRESSÃO (se mod_deflate estiver disponível)
+# ----------------------------------------------------------------------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+</IfModule>
+
+# ----------------------------------------------------------------------
+# CACHE DO NAVEGADOR (se mod_expires estiver disponível)
+# ----------------------------------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # Arquivos estáticos - cache longo
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    
+    # HTML - cache curto
+    ExpiresByType text/html "access plus 1 hour"
+    
+    # JSON - cache médio
+    ExpiresByType application/json "access plus 5 minutes"
+    
+    # Fallback para tipos não especificados
+    ExpiresDefault "access plus 1 hour"
+</IfModule>
+
+# ----------------------------------------------------------------------
+# PÁGINAS DE ERRO
+# ----------------------------------------------------------------------
+ErrorDocument 404 /mundial2026/404.php
+ErrorDocument 500 /mundial2026/500.php
+# ----------------------------------------------------------------------
+
+# Proteger arquivos sensíveis
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "^(config|\.env|\.htaccess|\.git)">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "\.(log|sql|bak|backup|old)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Proteger diretórios sensíveis (Apache 2.2 compatible)
+<Directory ~ "^\.git|\.svn|\.env|logs|backups|cache">
+    Order allow,deny
+    Deny from all
+</Directory>
+
+# Desabilitar assinatura do servidor
+ServerSignature Off
+ServerTokens Prod
+
+# Proteger contra clickjacking
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# ----------------------------------------------------------------------
+# PERFORMANCE
+# ----------------------------------------------------------------------
+
+# Compressão GZIP
+<IfModule mod_deflate.c>
+    # Ativar compressão
+    SetOutputFilter DEFLATE
+    
+    # Tipos de arquivo para compressão
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE application/x-httpd-php
+    AddOutputFilterByType DEFLATE application/json
+</IfModule>
+
+# Cache do navegador
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # Arquivos estáticos - cache longo
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType application/font-woff "access plus 1 year"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+    ExpiresByType application/x-font-ttf "access plus 1 year"
+    ExpiresByType application/x-font-opentype "access plus 1 year"
+    
+    # HTML - cache curto
+    ExpiresByType text/html "access plus 1 hour"
+    
+    # JSON - cache médio
+    ExpiresByType application/json "access plus 5 minutes"
+    
+    # Fallback para tipos não especificados
+    ExpiresDefault "access plus 1 hour"
+</IfModule>
+
+# Controle de cache (ETag)
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|png|jpg|jpeg|gif|svg|webp|ico|woff|woff2|ttf)$">
+        Header unset ETag
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    
+    <FilesMatch "\.(html|php|json)$">
+        Header set Cache-Control "public, max-age=3600"
+    </FilesMatch>
+</IfModule>
+
+# ----------------------------------------------------------------------
+# SEO E URL REWRITE
+# ----------------------------------------------------------------------
+
+# Ativar rewrite engine
+RewriteEngine On
+
+# Base URL
+RewriteBase /
+
+# Redirecionar para www (opcional)
+# RewriteCond %{HTTP_HOST} ^seudominio\.com [NC]
+# RewriteRule ^(.*)$ http://www.seudominio.com/$1 [L,R=301]
+
+# Redirecionar HTTPS (opcional)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# URLs amigáveis
+RewriteRule ^jogo/([a-zA-Z0-9-]+)$ match.php?id=$1 [L,QSA]
+RewriteRule ^selecao/([a-zA-Z0-9-]+)$ team.php?id=$1 [L,QSA]
+RewriteRule ^grupo/([A-H])$ groups.php?group=$1 [L,QSA]
+RewriteRule ^noticia/([a-zA-Z0-9-]+)$ news.php?slug=$1 [L,QSA]
+RewriteRule ^estadio/([a-zA-Z0-9-]+)$ stadium.php?id=$1 [L,QSA]
+RewriteRule ^busca$ busca.php [L,QSA]
+RewriteRule ^sobre$ sobre.php [L,QSA]
+RewriteRule ^contacto$ contacto.php [L,QSA]
+RewriteRule ^privacidade$ privacidade.php [L,QSA]
+RewriteRule ^termos$ termos.php [L,QSA]
+
+# ----------------------------------------------------------------------
+# TRATAMENTO DE ERROS
+# ----------------------------------------------------------------------
+
+# Páginas de erro personalizadas
+ErrorDocument 404 /error-404.php
+ErrorDocument 403 /error-403.php
+ErrorDocument 500 /error-500.php
+
+# ----------------------------------------------------------------------
+# PHP CONFIGURAÇÃO
+# ----------------------------------------------------------------------
+
+<IfModule mod_php.c>
+    # Limite de upload
+    upload_max_filesize 10M
+    post_max_size 10M
+    
+    # Timeout
+    max_execution_time 300
+    max_input_time 300
+    
+    # Memória
+    memory_limit 256M
+    
+    # Exibir erros (desativar em produção)
+    display_errors Off
+    log_errors On
+    error_log /logs/php_errors.log
+    
+    # Session
+    session.cookie_httponly On
+    session.cookie_secure On
+    session.use_strict_mode On
+    
+    # Segurança
+    expose_php Off
+    allow_url_fopen Off
+    allow_url_include Off
+</IfModule>
+
+# ----------------------------------------------------------------------
+# MIME TYPES
+# ----------------------------------------------------------------------
+
+<IfModule mod_mime.c>
+    # Adicionar tipos MIME modernos
+    AddType application/webp .webp
+    AddType image/svg+xml .svg .svgz
+    AddType application/x-font-woff .woff
+    AddType application/x-font-woff2 .woff2
+    AddType application/x-font-ttf .ttf
+    AddType application/x-font-opentype .otf
+    AddType application/json .json
+    AddType application/rss+xml .rss
+    AddType application/atom+xml .atom
+    AddType text/cache-manifest .appcache
+    AddType text/x-cross-domain-policy .crossdomain
+</IfModule>
+
+# ----------------------------------------------------------------------
+# HEADERS ADICIONAIS
+# ----------------------------------------------------------------------
+
+<IfModule mod_headers.c>
+    # Forçar UTF-8
+    AddDefaultCharset UTF-8
+    
+    # Security headers adicionais
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tiny.cloud; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'"
+    
+    # CORS para API (se necessário)
+    <FilesMatch "\.(json|php)$">
+        Header set Access-Control-Allow-Origin "*"
+        Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+        Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+    </FilesMatch>
+    
+    # Prevenir hotlinking de imagens
+    <FilesMatch "\.(jpg|jpeg|png|gif|webp)$">
+        Header set Referrer-Policy "no-referrer-when-downgrade"
+    </FilesMatch>
+</IfModule>
+
+# ----------------------------------------------------------------------
+# COMPRESSÃO E MINIFICAÇÃO
+# ----------------------------------------------------------------------
+
+# Minificar HTML (se disponível)
+<IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/json
+</IfModule>
+
+# ----------------------------------------------------------------------
+# OTIMIZAÇÕES ADICIONAIS
+# ----------------------------------------------------------------------
+
+# Habilitar keep-alive
+<IfModule mod_headers.c>
+    Header set Connection keep-alive
+</IfModule>
+
+# Otimizar entrega de arquivos estáticos
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|png|jpg|jpeg|gif|svg|webp|ico|woff|woff2|ttf)$">
+        Header set Vary "Accept-Encoding"
+    </FilesMatch>
+</IfModule>
+
+# ----------------------------------------------------------------------
+# REGRAS ESPECÍFICAS DO MUNDIAL 2026
+# ----------------------------------------------------------------------
+
+# Proteger área admin com senha adicional (opcional)
+<FilesMatch "admin/">
+    AuthType Basic
+    AuthName "Area Administrativa"
+    AuthUserFile /path/to/.htpasswd
+    Require valid-user
+</FilesMatch>
+
+# Rate limiting para API (se disponível)
+<IfModule mod_reqtimeout.c>
+    RequestReadTimeout header=20-40,MinRate=500 body=20,MinRate=500
+</IfModule>
+
+# ----------------------------------------------------------------------
+# DEBUG (remover em produção)
+# ----------------------------------------------------------------------
+
+# php_flag display_errors on
+# php_value error_reporting E_ALL
+
+# ----------------------------------------------------------------------
+# COMENTÁRIOS DE MANUTENÇÃO
+# ----------------------------------------------------------------------
+
+# Para desativar o site temporariamente:
+# RewriteEngine On
+# RewriteCond %{REQUEST_URI} !^/maintenance\.html$
+# RewriteRule ^(.*)$ /maintenance.html [L]
+
+# Para redirecionar todo o tráfego:
+# RewriteEngine On
+# RewriteRule ^(.*)$ https://novo-site.com/$1 [L,R=301]
