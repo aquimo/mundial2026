@@ -1,11 +1,9 @@
 <?php
 /**
  * Data Provider - Mundial 2026
- * Sistema HÍBRIDO: MySQL (principal) ou JSON (fallback)
+ * Fonte de Dados: MySQL (Única fonte oficial)
  * Centraliza toda leitura de dados com decisão dinâmica
  * Integrado com MatchEngine, TimelineEngine e StandingsEngine
- * 
- * ETAPA 8: MySQL agora é a fonte principal de dados
  */
 
 require_once __DIR__ . '/MatchEngine.php';
@@ -13,78 +11,30 @@ require_once __DIR__ . '/TimelineEngine.php';
 require_once __DIR__ . '/StandingsEngine.php';
 
 // Carregar providers e repositories
-require_once __DIR__ . '/../providers/JsonProvider.php';
 require_once __DIR__ . '/../repositories/TeamRepository.php';
 require_once __DIR__ . '/../repositories/PlayerRepository.php';
 require_once __DIR__ . '/../repositories/MatchRepository.php';
 require_once __DIR__ . '/../repositories/GroupRepository.php';
 require_once __DIR__ . '/../repositories/StadiumRepository.php';
 require_once __DIR__ . '/../repositories/NewsRepository.php';
+require_once __DIR__ . '/../repositories/AdRepository.php'; // Adicionado
 
 class DataProvider {
-    private $jsonProvider;
-    private $useDatabase;
-    
-    // Repositories (para quando USE_DATABASE=true)
+    // Repositories
     private $teamRepository;
     private $playerRepository;
     private $matchRepository;
     private $groupRepository;
     private $stadiumRepository;
     private $newsRepository;
+    private $adRepository; // Adicionado
     
     public function __construct() {
-        // Carregar configuração do ambiente
-        $this->loadEnvironment();
-        
-        // Inicializar provider JSON (sempre disponível)
-        $this->jsonProvider = new JsonProvider();
-        
-        // Inicializar repositories se usar banco de dados
-        if ($this->useDatabase) {
-            $this->initializeRepositories();
-        }
+        $this->initializeRepositories();
     }
     
     /**
-     * Carregar variáveis de ambiente
-     */
-    private function loadEnvironment() {
-        $envFile = __DIR__ . '/../../.env';
-        
-        if (file_exists($envFile)) {
-            $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-            
-            foreach ($lines as $line) {
-                if (strpos($line, '#') === 0) {
-                    continue; // Ignorar comentários
-                }
-                
-                if (strpos($line, '=') !== false) {
-                    list($key, $value) = explode('=', $line, 2);
-                    $key = trim($key);
-                    $value = trim($value);
-                    
-                    // Remover aspas se existirem
-                    $value = trim($value, '"\'');
-                    
-                    if ($key === 'USE_DATABASE') {
-                        $this->useDatabase = strtolower($value) === 'true';
-                    }
-                    
-                    // Definir como variável de ambiente
-                    putenv("{$key}={$value}");
-                    $_ENV[$key] = $value;
-                }
-            }
-        } else {
-            // Padrão: usar JSON
-            $this->useDatabase = false;
-        }
-    }
-    
-    /**
-     * Inicializar repositories do MySQL
+     * Inicializar repositories
      */
     private function initializeRepositories() {
         $this->teamRepository = new TeamRepository();
@@ -93,77 +43,81 @@ class DataProvider {
         $this->groupRepository = new GroupRepository();
         $this->stadiumRepository = new StadiumRepository();
         $this->newsRepository = new NewsRepository();
+        $this->adRepository = new AdRepository(); // Adicionado
     }
-    
+
     /**
-     * Ler arquivo JSON de forma segura
-     */
-    private function readJsonFile($filename) {
-        $filePath = $this->dataPath . '/' . $filename;
-        
-        if (!file_exists($filePath)) {
-            throw new Exception("Arquivo não encontrado: {$filename}");
-        }
-        
-        $content = file_get_contents($filePath);
-        if ($content === false) {
-            throw new Exception("Erro ao ler arquivo: {$filename}");
-        }
-        
-        $data = json_decode($content, true);
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            throw new Exception("JSON inválido em {$filename}: " . json_last_error_msg());
-        }
-        
-        return $data;
-    }
-    
-    /**
-     * Obter todas as seleções (SISTEMA HÍBRIDO)
+     * Obter todas as seleções
      */
     public function getTeams() {
-        try {
-            if ($this->useDatabase) {
-                return $this->teamRepository->allWithGroup();
-            } else {
-                return $this->jsonProvider->getTeams();
+        $teams = $this->teamRepository->allWithGroup();
+        // Normalizar para manter compatibilidade com a chave 'grupo' usada no frontend/admin
+        foreach ($teams as &$team) {
+            if (!isset($team['grupo']) && isset($team['grupo_nome'])) {
+                $team['grupo'] = $team['grupo_nome'];
             }
-        } catch (Exception $e) {
-            error_log("Erro ao carregar seleções: " . $e->getMessage());
-            return [];
         }
+        return $teams;
     }
     
     /**
-     * Obter seleção por ID (SISTEMA HÍBRIDO)
+     * Criar seleção
+     */
+    public function createTeam($data) {
+        return $this->teamRepository->createTeam($data);
+    }
+    
+    /**
+     * Atualizar seleção
+     */
+    public function updateTeam($id, $data) {
+        return $this->teamRepository->updateTeam($id, $data);
+    }
+    
+    /**
+     * Excluir seleção
+     */
+    public function deleteTeam($id) {
+        return $this->teamRepository->delete($id);
+    }
+    
+    /**
+     * Obter seleção por ID
      */
     public function getTeamById($id) {
-        try {
-            if ($this->useDatabase) {
-                return $this->teamRepository->findWithPlayers($id);
-            } else {
-                return $this->jsonProvider->getTeamById($id);
-            }
-        } catch (Exception $e) {
-            error_log("Erro ao obter seleção: " . $e->getMessage());
-            return null;
+        $team = $this->teamRepository->findWithPlayers($id);
+        if ($team && !isset($team['grupo']) && isset($team['grupo_nome'])) {
+            $team['grupo'] = $team['grupo_nome'];
         }
+        return $team;
     }
     
     /**
-     * Obter todos os jogadores (SISTEMA HÍBRIDO)
+     * Obter todos os jogadores
      */
     public function getPlayers() {
-        try {
-            if ($this->useDatabase) {
-                return $this->playerRepository->allWithTeam();
-            } else {
-                return $this->jsonProvider->getPlayers();
-            }
-        } catch (Exception $e) {
-            error_log("Erro ao carregar jogadores: " . $e->getMessage());
-            return [];
-        }
+        return $this->playerRepository->allWithTeam();
+    }
+    
+    /**
+     * Criar jogador
+     */
+    public function createPlayer($data) {
+        return $this->playerRepository->create($data);
+    }
+    
+    /**
+     * Atualizar jogador
+     */
+    public function updatePlayer($id, $data) {
+        return $this->playerRepository->update($id, $data);
+    }
+    
+    /**
+     * Excluir jogador
+     */
+    public function deletePlayer($id) {
+        return $this->playerRepository->delete($id);
     }
     
     /**
@@ -198,19 +152,31 @@ class DataProvider {
     }
     
     /**
-     * Obter todos os jogos (SISTEMA HÍBRIDO)
+     * Obter todos os jogos
      */
     public function getMatches() {
-        try {
-            if ($this->useDatabase) {
-                return $this->matchRepository->allWithDetails();
-            } else {
-                return $this->jsonProvider->getMatches();
-            }
-        } catch (Exception $e) {
-            error_log("Erro ao carregar jogos: " . $e->getMessage());
-            return [];
-        }
+        return $this->matchRepository->allWithDetails();
+    }
+    
+    /**
+     * Criar jogo
+     */
+    public function createMatch($data) {
+        return $this->matchRepository->create($data);
+    }
+    
+    /**
+     * Atualizar jogo
+     */
+    public function updateMatch($id, $data) {
+        return $this->matchRepository->update($id, $data);
+    }
+    
+    /**
+     * Excluir jogo
+     */
+    public function deleteMatch($id) {
+        return $this->matchRepository->delete($id);
     }
     
     /**
@@ -280,28 +246,14 @@ class DataProvider {
      * Obter todos os grupos
      */
     public function getGroups() {
-        try {
-            $data = $this->readJsonFile('groups.json');
-            return $data['groups'] ?? [];
-        } catch (Exception $e) {
-            error_log("Erro ao carregar grupos: " . $e->getMessage());
-            return [];
-        }
+        return $this->groupRepository->all();
     }
     
     /**
      * Obter grupo por letra
      */
     public function getGroupByLetter($letter) {
-        $groups = $this->getGroups();
-        
-        foreach ($groups as $group) {
-            if ($group['grupo'] === $letter) {
-                return $group;
-            }
-        }
-        
-        return null;
+        return $this->groupRepository->findByLetter($letter);
     }
     
     /**
@@ -313,19 +265,31 @@ class DataProvider {
     }
     
     /**
-     * Obter todas as notícias (SISTEMA HÍBRIDO)
+     * Obter todas as notícias
      */
     public function getNews() {
-        try {
-            if ($this->useDatabase) {
-                return $this->newsRepository->allOrdered();
-            } else {
-                return $this->jsonProvider->getNews();
-            }
-        } catch (Exception $e) {
-            error_log("Erro ao carregar notícias: " . $e->getMessage());
-            return [];
-        }
+        return $this->newsRepository->allOrdered();
+    }
+    
+    /**
+     * Criar notícia
+     */
+    public function createNews($data) {
+        return $this->newsRepository->create($data);
+    }
+    
+    /**
+     * Atualizar notícia
+     */
+    public function updateNews($id, $data) {
+        return $this->newsRepository->update($id, $data);
+    }
+    
+    /**
+     * Excluir notícia
+     */
+    public function deleteNews($id) {
+        return $this->newsRepository->delete($id);
     }
     
     /**
@@ -376,19 +340,17 @@ class DataProvider {
     }
     
     /**
-     * Obter todos os estádios (SISTEMA HÍBRIDO)
+     * Alternar destaque de notícia
+     */
+    public function toggleNewsFeatured($id) {
+        return $this->newsRepository->toggleFeatured($id);
+    }
+    
+    /**
+     * Obter todos os estádios
      */
     public function getStadiums() {
-        try {
-            if ($this->useDatabase) {
-                return $this->stadiumRepository->allWithMatchCount();
-            } else {
-                return $this->jsonProvider->getStadiums();
-            }
-        } catch (Exception $e) {
-            error_log("Erro ao carregar estádios: " . $e->getMessage());
-            return [];
-        }
+        return $this->stadiumRepository->allWithMatchCount();
     }
     
     /**
@@ -427,6 +389,48 @@ class DataProvider {
     }
     
     /**
+     * Obter todos os anúncios
+     */
+    public function getAds() {
+        return $this->adRepository->all();
+    }
+    
+    /**
+     * Obter anúncio por ID
+     */
+    public function getAdById($id) {
+        return $this->adRepository->find($id);
+    }
+    
+    /**
+     * Criar anúncio
+     */
+    public function createAd($data) {
+        return $this->adRepository->create($data);
+    }
+    
+    /**
+     * Atualizar anúncio
+     */
+    public function updateAd($id, $data) {
+        return $this->adRepository->update($id, $data);
+    }
+    
+    /**
+     * Excluir anúncio
+     */
+    public function deleteAd($id) {
+        return $this->adRepository->delete($id);
+    }
+    
+    /**
+     * Alternar status de anúncio
+     */
+    public function toggleAdStatus($id) {
+        return $this->adRepository->toggleStatus($id);
+    }
+    
+    /**
      * Obter status detalhado do jogo usando MatchEngine
      */
     public function getMatchStatus($match) {
@@ -442,35 +446,17 @@ class DataProvider {
     }
     
     /**
-     * Obter jogos ao vivo (SISTEMA HÍBRIDO)
+     * Obter jogos ao vivo
      */
     public function getLiveMatches() {
-        try {
-            if ($this->useDatabase) {
-                return $this->matchRepository->getLiveMatches();
-            } else {
-                return $this->jsonProvider->getLiveMatches();
-            }
-        } catch (Exception $e) {
-            error_log("Erro ao obter jogos ao vivo: " . $e->getMessage());
-            return [];
-        }
+        return $this->matchRepository->getLiveMatches();
     }
     
     /**
-     * Obter jogos do dia (SISTEMA HÍBRIDO)
+     * Obter jogos do dia
      */
     public function getTodayMatches() {
-        try {
-            if ($this->useDatabase) {
-                return $this->matchRepository->getTodayMatches();
-            } else {
-                return $this->jsonProvider->getTodayMatches();
-            }
-        } catch (Exception $e) {
-            error_log("Erro ao obter jogos de hoje: " . $e->getMessage());
-            return [];
-        }
+        return $this->matchRepository->getTodayMatches();
     }
     
     /**
@@ -511,19 +497,10 @@ class DataProvider {
     }
     
     /**
-     * Calcular classificação avançada (SISTEMA HÍBRIDO)
+     * Calcular classificação avançada
      */
     public function calculateGroupStandings($groupLetter) {
-        try {
-            if ($this->useDatabase) {
-                return $this->groupRepository->getStandingsByLetter($groupLetter);
-            } else {
-                return $this->jsonProvider->calculateGroupStandings($groupLetter);
-            }
-        } catch (Exception $e) {
-            error_log("Erro ao calcular classificação: " . $e->getMessage());
-            return [];
-        }
+        return $this->groupRepository->getStandingsByLetter($groupLetter);
     }
     
     /**

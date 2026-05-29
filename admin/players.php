@@ -107,10 +107,16 @@ function handlePlayerCreate($data, $files, $dataProvider) {
             $photoPath = $uploadResult['path'];
         }
         
+        // Gerar slug para o jogador
+        $slug = strtolower($data['nome']);
+        $slug = preg_replace('/[^a-z0-9]/', '-', $slug);
+        $slug = preg_replace('/-+/', '-', $slug);
+        $slug = trim($slug, '-');
+
         // Preparar dados do jogador
         $playerData = [
-            'id' => count($players) + 1,
             'nome' => $data['nome'],
+            'slug' => $slug,
             'selecao_id' => (int)$data['selecao_id'],
             'posicao' => $data['posicao'],
             'numero' => $numero,
@@ -120,8 +126,14 @@ function handlePlayerCreate($data, $files, $dataProvider) {
             'descricao' => $data['descricao'] ?? ''
         ];
         
-        // Salvar (simulado - em produção usar repository)
-        return ['success' => true, 'id' => $playerData['id']];
+        // Persistir o novo jogador
+        $newId = $dataProvider->createPlayer($playerData);
+        
+        if ($newId) {
+            return ['success' => true, 'id' => $newId];
+        } else {
+            return ['success' => false, 'error' => 'Erro ao salvar o jogador no banco de dados.'];
+        }
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao criar jogador: ' . $e->getMessage()];
@@ -164,9 +176,16 @@ function handlePlayerUpdate($id, $data, $files, $dataProvider) {
             $photoPath = $uploadResult['path'];
         }
         
+        // Gerar slug
+        $slug = strtolower($data['nome']);
+        $slug = preg_replace('/[^a-z0-9]/', '-', $slug);
+        $slug = preg_replace('/-+/', '-', $slug);
+        $slug = trim($slug, '-');
+
         // Preparar dados atualizados
         $playerData = [
             'nome' => $data['nome'],
+            'slug' => $slug,
             'selecao_id' => (int)$data['selecao_id'],
             'posicao' => $data['posicao'],
             'numero' => $numero,
@@ -180,8 +199,14 @@ function handlePlayerUpdate($id, $data, $files, $dataProvider) {
             $playerData['foto'] = $photoPath;
         }
         
-        // Salvar (simulado)
-        return ['success' => true];
+        // Persistir a atualização
+        $success = $dataProvider->updatePlayer($id, $playerData);
+        
+        if ($success) {
+            return ['success' => true];
+        } else {
+            return ['success' => false, 'error' => 'Erro ao atualizar o jogador.'];
+        }
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao atualizar jogador: ' . $e->getMessage()];
@@ -199,8 +224,14 @@ function handlePlayerDelete($id, $dataProvider) {
             return ['success' => false, 'error' => 'Jogador não encontrado'];
         }
         
-        // Excluir (simulado)
-        return ['success' => true];
+        // Persistir a exclusão
+        $success = $dataProvider->deletePlayer($id);
+        
+        if ($success) {
+            return ['success' => true];
+        } else {
+            return ['success' => false, 'error' => 'Erro ao excluir o jogador.'];
+        }
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao excluir jogador: ' . $e->getMessage()];

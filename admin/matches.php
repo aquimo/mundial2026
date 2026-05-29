@@ -119,8 +119,8 @@ function handleMatchCreate($data, $dataProvider) {
             ]
         ];
         
-        // Salvar (simulado - em produção usar repository)
-        return ['success' => true, 'id' => rand(1000, 9999)];
+        $newId = $dataProvider->createMatch($matchData);
+        return $newId ? ['success' => true, 'id' => $newId] : ['success' => false, 'error' => 'Erro ao criar o jogo.'];
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao criar jogo: ' . $e->getMessage()];
@@ -168,8 +168,8 @@ function handleMatchUpdate($id, $data, $dataProvider) {
             $matchData['status'] = 'terminado';
         }
         
-        // Salvar (simulado)
-        return ['success' => true];
+        $success = $dataProvider->updateMatch($id, $matchData);
+        return $success ? ['success' => true] : ['success' => false, 'error' => 'Erro ao atualizar o jogo.'];
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao atualizar jogo: ' . $e->getMessage()];
@@ -188,8 +188,8 @@ function handleMatchDelete($id, $dataProvider) {
             return ['success' => false, 'error' => 'Jogo não encontrado'];
         }
         
-        // Excluir (simulado)
-        return ['success' => true];
+        $success = $dataProvider->deleteMatch($id);
+        return $success ? ['success' => true] : ['success' => false, 'error' => 'Erro ao excluir o jogo.'];
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao excluir jogo: ' . $e->getMessage()];

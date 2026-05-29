@@ -78,7 +78,6 @@ $error = '';
 switch ($action) {
     case 'create':
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $result = handleAdCreate($_POST, $dataProvider);
             if ($result['success']) {
                 $message = 'Anúncio criado com sucesso!';
                 $action = 'list';
@@ -90,7 +89,6 @@ switch ($action) {
         
     case 'edit':
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $result = handleAdUpdate($id, $_POST, $dataProvider);
             if ($result['success']) {
                 $message = 'Anúncio atualizado com sucesso!';
                 $action = 'list';
@@ -102,7 +100,7 @@ switch ($action) {
         
     case 'delete':
         $result = handleAdDelete($id, $dataProvider);
-        if ($result['success']) {
+        if ($result['success']) { // DataProvider é usado aqui
             $message = 'Anúncio excluído com sucesso!';
             $action = 'list';
         } else {
@@ -111,7 +109,7 @@ switch ($action) {
         break;
         
     case 'toggle-status':
-        $result = handleToggleStatus($id, $dataProvider);
+        $result = handleToggleStatus($id, $adRepository);
         if ($result['success']) {
             $message = $result['message'];
         } else {
@@ -121,22 +119,22 @@ switch ($action) {
 }
 
 // Obter dados para os formulários
+$adsList = $dataProvider->getAds(); // Obter lista real de anúncios
 $ad = null;
 
 if ($action === 'edit' && $id) {
-    $ad = findAdById($adsList, $id);
+    $ad = $dataProvider->getAdById($id); // Obter anúncio real
     if (!$ad) {
         $error = 'Anúncio não encontrado!';
-        $action = 'list';
+        $action = 'list'; // Redirecionar para a lista se não encontrar
     }
 }
 
 /**
  * Funções de processamento
  */
-function handleAdCreate($data, $dataProvider) {
+function handleAdCreate($data, $adRepository) {
     try {
-        global $adsList;
         
         // Validar dados
         $required = ['nome', 'posicao', 'codigo'];
@@ -162,9 +160,11 @@ function handleAdCreate($data, $dataProvider) {
             }
         }
         
+        // Gerar slug para o anúncio (se necessário, dependendo do schema)
+        $slug = generateAdSlug($data['nome']);
+        
         // Preparar dados do anúncio
         $adData = [
-            'id' => count($adsList) + 1,
             'nome' => $data['nome'],
             'posicao' => $data['posicao'],
             'codigo' => $data['codigo'],
@@ -174,17 +174,18 @@ function handleAdCreate($data, $dataProvider) {
             'fim_exibicao' => $data['fim_exibicao'] ?? null,
             'created_at' => date('Y-m-d H:i:s'),
             'updated_at' => date('Y-m-d H:i:s')
+            // 'slug' => $slug, // Adicionar slug se a tabela ads tiver
         ];
         
-        // Salvar (simulado - em produção usar repository)
-        return ['success' => true, 'id' => $adData['id']];
+        $newId = $adRepository->create($adData);
+        return $newId ? ['success' => true, 'id' => $newId] : ['success' => false, 'error' => 'Erro ao criar o anúncio.'];
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao criar anúncio: ' . $e->getMessage()];
     }
 }
 
-function handleAdUpdate($id, $data, $dataProvider) {
+function handleAdUpdate($id, $data, $adRepository) {
     try {
         if (!$id) {
             return ['success' => false, 'error' => 'ID do anúncio não informado'];
@@ -213,6 +214,9 @@ function handleAdUpdate($id, $data, $dataProvider) {
                 return ['success' => false, 'error' => 'A data de fim deve ser posterior à data de início'];
             }
         }
+        
+        // Gerar slug para o anúncio (se necessário, caso o nome tenha mudado)
+        $slug = generateAdSlug($data['nome']);
         
         // Preparar dados atualizados
         $adData = [
@@ -223,67 +227,69 @@ function handleAdUpdate($id, $data, $dataProvider) {
             'prioridade' => (int)($data['prioridade'] ?? 0),
             'inicio_exibicao' => $data['inicio_exibicao'] ?? null,
             'fim_exibicao' => $data['fim_exibicao'] ?? null,
-            'updated_at' => date('Y-m-d H:i:s')
+            'updated_at' => date('Y-m-d H:i:s'),
+            // 'slug' => $slug, // Adicionar slug se a tabela ads tiver
         ];
         
-        // Salvar (simulado)
-        return ['success' => true];
+        $success = $adRepository->update($id, $adData);
+        return $success ? ['success' => true] : ['success' => false, 'error' => 'Erro ao atualizar o anúncio.'];
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao atualizar anúncio: ' . $e->getMessage()];
     }
 }
 
-function handleAdDelete($id, $dataProvider) {
+function handleAdDelete($id, $adRepository) {
     try {
         if (!$id) {
             return ['success' => false, 'error' => 'ID do anúncio não informado'];
         }
         
-        global $adsList;
-        $ad = findAdById($adsList, $id);
+        $ad = $adRepository->find($id);
         if (!$ad) {
             return ['success' => false, 'error' => 'Anúncio não encontrado'];
         }
         
-        // Excluir (simulado)
-        return ['success' => true];
+        $success = $adRepository->delete($id);
+        return $success ? ['success' => true] : ['success' => false, 'error' => 'Erro ao excluir o anúncio.'];
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao excluir anúncio: ' . $e->getMessage()];
     }
 }
 
-function handleToggleStatus($id, $dataProvider) {
+function handleToggleStatus($id, $adRepository) {
     try {
         if (!$id) {
             return ['success' => false, 'error' => 'ID do anúncio não informado'];
         }
         
-        global $adsList;
-        $ad = findAdById($adsList, $id);
+        $ad = $adRepository->find($id);
         if (!$ad) {
             return ['success' => false, 'error' => 'Anúncio não encontrado'];
         }
         
-        // Alternar status (simulado)
-        $newStatus = !$ad['ativo'];
-        $message = $newStatus ? 'Anúncio ativado com sucesso!' : 'Anúncio desativado com sucesso!';
+        $newStatus = $ad['ativo'] ? 0 : 1; // Inverter status
+        $result = $adRepository->update($id, ['ativo' => $newStatus]);
         
-        return ['success' => true, 'message' => $message];
+        if ($result) {
+            $message = $newStatus ? 'Anúncio ativado com sucesso!' : 'Anúncio desativado com sucesso!';
+            return ['success' => true, 'message' => $message];
+        } else {
+            return ['success' => false, 'error' => 'Erro ao alternar status do anúncio.'];
+        }
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao atualizar anúncio: ' . $e->getMessage()];
     }
 }
 
-function findAdById($ads, $id) {
-    foreach ($ads as $ad) {
-        if ($ad['id'] == $id) {
-            return $ad;
-        }
-    }
-    return null;
+function generateAdSlug($name) {
+    $slug = strtolower($name);
+    $slug = preg_replace('/[^a-z0-9]/', '-', $slug);
+    $slug = preg_replace('/-+/', '-', $slug);
+    $slug = trim($slug, '-');
+    return $slug;
 }
 
 function getAdsByPosition($ads, $position) {

@@ -4,6 +4,9 @@
  * Gestão completa de times/seleções
  */
 
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 require_once __DIR__ . '/auth.php';
 
 // Verificar autenticação
@@ -78,74 +81,107 @@ $teamsList = $dataProvider->getTeams();
  * Funções de processamento
  */
 function handleTeamCreate($data, $files, $dataProvider) {
-    try {
+    // try { // Removido bloco try para depuração
         // Validar dados
         $required = ['nome', 'grupo', 'treinador'];
         foreach ($required as $field) {
             if (empty($data[$field])) {
-                return ['success' => false, 'error' => 'Preencha todos os campos obrigatórios'];
+                throw new Exception('Preencha todos os campos obrigatórios');
             }
         }
         
         // Validar grupo
         if (!in_array($data['grupo'], ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'])) {
-            return ['success' => false, 'error' => 'Grupo inválido'];
+            throw new Exception('Grupo inválido');
+        }
+        
+        // Verificar se existem grupos cadastrados no sistema
+        $allGroups = $dataProvider->getGroups();
+        if (empty($allGroups)) {
+            throw new Exception('Nenhum grupo cadastrado no sistema. Por favor, cadastre os grupos (A-H) primeiro.');
+        }
+        
+        // Obter o ID do grupo
+        $group = $dataProvider->getGroupByLetter($data['grupo']);
+        if (!$group || !isset($group['id'])) {
+            throw new Exception('ID do grupo não encontrado para o grupo: ' . $data['grupo']);
         }
         
         // Processar upload do logo
         $logoPath = '';
         if (isset($files['logo']) && $files['logo']['error'] === UPLOAD_ERR_OK) {
             $uploadResult = handleLogoUpload($files['logo']);
-            if (!$uploadResult['success']) {
-                return $uploadResult;
+            if (!is_array($uploadResult) || !$uploadResult['success']) {
+                // Lança exceção para quebrar e mostrar o erro para depuração
+                throw new Exception($uploadResult['error'] ?? 'Erro desconhecido no upload do logo.');
             }
             $logoPath = $uploadResult['path'];
         }
-        
+
+        // Gerar slug amigável para a seleção
+        $slug = generateTeamSlug($data['nome']);
+
         // Preparar dados da seleção
         $teamData = [
-            'id' => count($teamsList) + 1,
             'nome' => $data['nome'],
-            'grupo' => $data['grupo'],
+            'slug' => $slug,
+            'grupo_id' => $group['id'], // Passar grupo_id em vez de grupo
             'treinador' => $data['treinador'],
             'titulos_mundial' => (int)($data['titulos_mundial'] ?? 0),
             'logo' => $logoPath ?: 'default-logo.png',
             'descricao' => $data['descricao'] ?? ''
         ];
-        
-        // Salvar (simulado - em produção usar repository)
-        return ['success' => true, 'id' => $teamData['id']];
-        
-    } catch (Exception $e) {
-        return ['success' => false, 'error' => 'Erro ao criar seleção: ' . $e->getMessage()];
-    }
+
+        $newId = $dataProvider->createTeam($teamData);
+        if (!$newId) {
+            throw new Exception('Erro ao salvar a seleção no banco de dados.');
+        }
+        return ['success' => true, 'id' => $newId];
+    // } catch (Exception $e) { // Removido bloco catch
+    //     throw $e; // Relança a exceção para mostrar o erro bruto
+    // }
 }
 
 function handleTeamUpdate($id, $data, $files, $dataProvider) {
-    try {
+    // try { // Removido bloco try para depuração
         if (!$id) {
-            return ['success' => false, 'error' => 'ID da seleção não informado'];
+            throw new Exception('ID da seleção não informado');
         }
         
         // Validar dados
         $required = ['nome', 'grupo', 'treinador'];
         foreach ($required as $field) {
             if (empty($data[$field])) {
-                return ['success' => false, 'error' => 'Preencha todos os campos obrigatórios'];
+                throw new Exception('Preencha todos os campos obrigatórios');
             }
         }
         
         // Validar grupo
         if (!in_array($data['grupo'], ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'])) {
-            return ['success' => false, 'error' => 'Grupo inválido'];
+            throw new Exception('Grupo inválido');
         }
         
+        // Verificar se existem grupos cadastrados no sistema
+        $allGroups = $dataProvider->getGroups();
+        if (empty($allGroups)) {
+            throw new Exception('Nenhum grupo cadastrado no sistema. Por favor, cadastre os grupos (A-H) primeiro.');
+        }
+
+        // Obter o ID do grupo
+        $group = $dataProvider->getGroupByLetter($data['grupo']);
+        if (!$group || !isset($group['id'])) {
+            throw new Exception('ID do grupo não encontrado para o grupo: ' . $data['grupo']);
+        }
+
+        // Gerar slug (caso o nome tenha mudado)
+        $slug = generateTeamSlug($data['nome']);
+
         // Processar upload do logo se fornecido
         $logoPath = null;
         if (isset($files['logo']) && $files['logo']['error'] === UPLOAD_ERR_OK) {
             $uploadResult = handleLogoUpload($files['logo']);
-            if (!$uploadResult['success']) {
-                return $uploadResult;
+            if (!is_array($uploadResult) || !$uploadResult['success']) {
+                throw new Exception($uploadResult['error'] ?? 'Erro desconhecido no upload do logo.');
             }
             $logoPath = $uploadResult['path'];
         }
@@ -153,7 +189,8 @@ function handleTeamUpdate($id, $data, $files, $dataProvider) {
         // Preparar dados atualizados
         $teamData = [
             'nome' => $data['nome'],
-            'grupo' => $data['grupo'],
+            'slug' => $slug,
+            'grupo_id' => $group['id'], // Passar grupo_id em vez de grupo
             'treinador' => $data['treinador'],
             'titulos_mundial' => (int)($data['titulos_mundial'] ?? 0),
             'descricao' => $data['descricao'] ?? ''
@@ -164,54 +201,58 @@ function handleTeamUpdate($id, $data, $files, $dataProvider) {
             $teamData['logo'] = $logoPath;
         }
         
-        // Salvar (simulado)
+        $success = $dataProvider->updateTeam($id, $teamData);
+        if (!$success) {
+            throw new Exception('Erro ao atualizar a seleção.');
+        }
         return ['success' => true];
-        
-    } catch (Exception $e) {
-        return ['success' => false, 'error' => 'Erro ao atualizar seleção: ' . $e->getMessage()];
-    }
+    // } catch (Exception $e) { // Removido bloco catch
+    //     throw $e; // Relança a exceção para mostrar o erro bruto
+    // }
 }
 
 function handleTeamDelete($id, $dataProvider) {
-    try {
+    // try { // Removido bloco try para depuração
         if (!$id) {
-            return ['success' => false, 'error' => 'ID da seleção não informado'];
+            throw new Exception('ID da seleção não informado');
         }
         
         // Verificar se seleção existe
         $team = $dataProvider->getTeamById($id);
         if (!$team) {
-            return ['success' => false, 'error' => 'Seleção não encontrada'];
+            throw new Exception('Seleção não encontrada');
         }
         
         // Verificar se há jogadores vinculados
         $players = $dataProvider->getPlayersByTeam($id);
         if (!empty($players)) {
-            return ['success' => false, 'error' => 'Não é possível excluir esta seleção pois existem jogadores vinculados'];
+            throw new Exception('Não é possível excluir esta seleção pois existem jogadores vinculados');
         }
         
-        // Excluir (simulado)
+        $success = $dataProvider->deleteTeam($id);
+        if (!$success) {
+            throw new Exception('Erro ao excluir a seleção.');
+        }
         return ['success' => true];
-        
-    } catch (Exception $e) {
-        return ['success' => false, 'error' => 'Erro ao excluir seleção: ' . $e->getMessage()];
-    }
+    // } catch (Exception $e) { // Removido bloco catch
+    //     throw $e; // Relança a exceção para mostrar o erro bruto
+    // }
 }
 
 function handleLogoUpload($file) {
-    try {
+    // try { // Removido bloco try para depuração
         // Validar tipo de arquivo
         $allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
         $fileType = mime_content_type($file['tmp_name']);
         
         if (!in_array($fileType, $allowedTypes)) {
-            return ['success' => false, 'error' => 'Tipo de arquivo não permitido. Use JPEG, PNG, GIF ou WebP.'];
+            throw new Exception('Tipo de arquivo não permitido. Use JPEG, PNG, GIF ou WebP.');
         }
         
         // Validar tamanho (máximo 2MB)
         $maxSize = 2 * 1024 * 1024; // 2MB
         if ($file['size'] > $maxSize) {
-            return ['success' => false, 'error' => 'O arquivo é muito grande. Tamanho máximo: 2MB'];
+            throw new Exception('O arquivo é muito grande. Tamanho máximo: 2MB');
         }
         
         // Gerar nome único
@@ -227,14 +268,25 @@ function handleLogoUpload($file) {
         
         // Mover arquivo
         if (!move_uploaded_file($file['tmp_name'], $uploadPath)) {
-            return ['success' => false, 'error' => 'Erro ao fazer upload do arquivo'];
+            throw new Exception('Erro ao fazer upload do arquivo');
         }
         
         return ['success' => true, 'path' => 'uploads/teams/' . $fileName];
-        
-    } catch (Exception $e) {
-        return ['success' => false, 'error' => 'Erro no upload: ' . $e->getMessage()];
-    }
+    // } catch (Exception $e) { // Removido bloco catch
+    //     throw $e; // Relança a exceção para mostrar o erro bruto
+    // }
+}
+
+/**
+ * Gera um slug amigável para URL a partir de um nome
+ */
+function generateTeamSlug($name) {
+    $slug = strtolower($name);
+    $slug = preg_replace('/[^a-z0-9]/', '-', $slug);
+    $slug = preg_replace('/-+/', '-', $slug);
+    $slug = trim($slug, '-');
+    
+    return $slug;
 }
 
 function getTeamsByGroup($teams, $group) {

@@ -5,6 +5,8 @@
  */
 
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/../backend/config/config.php'; // Para carregar configurações
+require_once __DIR__ . '/../backend/services/UserService.php'; // Para autenticação de usuários
 
 // Se já estiver logado, redirecionar para o dashboard
 if (isAdminAuthenticated()) {
@@ -20,28 +22,36 @@ if (isAdminAuthenticated()) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
-
+    
     authFlowLog('admin_login_started', [
         'username' => $username
     ]);
     
-    // Credenciais padrão (em produção, usar banco de dados)
-    $valid_credentials = [
-        'admin' => password_hash('mundial2026', PASSWORD_DEFAULT),
-        'editor' => password_hash('editor123', PASSWORD_DEFAULT)
-    ];
+    $userService = new UserService();
     
     // Validar CSRF
     if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
         $error = 'Token de segurança inválido. Tente novamente.';
     } elseif (empty($username) || empty($password)) {
         $error = 'Preencha todos os campos.';
-    } elseif (isset($valid_credentials[$username]) && password_verify($password, $valid_credentials[$username])) {
+    } else {
+        // Tentar login usando o UserService (que verifica no banco de dados)
+        $loginResult = $userService->login($username, $password); // UserService pode aceitar email ou username
+        
+        if ($loginResult['success']) {
+            $user = $loginResult['user'];
+            
+            // Verificar se o usuário tem permissão de admin ou editor
+            if (!isAdminRole($user['role'])) {
+                $error = 'Você não tem permissão para acessar o painel administrativo.';
+                authFlowLog('admin_login_failed_permission_denied', ['username' => $username, 'role' => $user['role']]);
+            } else {
         // Login bem-sucedido
         $_SESSION['admin_logged_in'] = true;
-        $_SESSION['admin_username'] = $username;
-        $_SESSION['admin_role'] = $username === 'admin' ? 'admin' : 'editor';
-        $_SESSION['login_time'] = time();
+                $_SESSION['admin_user_id'] = $user['id'];
+                $_SESSION['admin_username'] = $user['username'] ?? $user['email'];
+                $_SESSION['admin_role'] = $user['role'];
+                $_SESSION['admin_login_time'] = time();
         
         // Regenerar ID da sessão para segurança
         session_regenerate_id(true);
@@ -52,16 +62,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'admin_role' => $_SESSION['admin_role'],
             'redirect' => 'index.php'
         ]);
-        header('Location: index.php');
-        exit;
-    } else {
-        $error = 'Usuário ou senha incorretos.';
-        
-        // Log de tentativa falha
-        authFlowLog('admin_login_failed', [
-            'username' => $username
-        ]);
-        error_log('Tentativa de login falha: ' . $username . ' - ' . $_SERVER['REMOTE_ADDR']);
+                header('Location: index.php');
+                exit;
+            }
+        } else {
+            $error = $loginResult['errors']['general'] ?? 'Usuário ou senha incorretos.';
+            authFlowLog('admin_login_failed', [
+                'username' => $username,
+                'errors' => $loginResult['errors'] ?? []
+            ]);
+        }
     }
 }
 

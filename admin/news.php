@@ -39,6 +39,7 @@ function newsAdminLog($event, $context = []) {
 
 // Inicializar DataProvider
 $dataProvider = new DataProvider();
+$newsRepository = new NewsRepository(); // Instanciar NewsRepository para ações diretas
 
 // Obter parâmetros da URL
 $action = $_GET['action'] ?? 'list';
@@ -60,7 +61,7 @@ switch ($action) {
         newsAdminLog('news_create_route_loaded', [
             'method' => $_SERVER['REQUEST_METHOD'] ?? 'GET'
         ]);
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') { // DataProvider é usado aqui
             $result = handleNewsCreate($_POST, $_FILES, $dataProvider);
             if ($result['success']) {
                 newsAdminLog('news_create_success', [
@@ -80,7 +81,7 @@ switch ($action) {
         break;
         
     case 'edit':
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') { // DataProvider é usado aqui
             $result = handleNewsUpdate($id, $_POST, $_FILES, $dataProvider);
             if ($result['success']) {
                 $message = 'Notícia atualizada com sucesso!';
@@ -92,7 +93,7 @@ switch ($action) {
         break;
         
     case 'delete':
-        $result = handleNewsDelete($id, $dataProvider);
+        $result = handleNewsDelete($id, $dataProvider); // DataProvider é usado aqui
         if ($result['success']) {
             $message = 'Notícia excluída com sucesso!';
             $action = 'list';
@@ -102,7 +103,7 @@ switch ($action) {
         break;
         
     case 'toggle-featured':
-        $result = handleToggleFeatured($id, $dataProvider);
+        $result = handleToggleFeatured($id, $dataProvider); // DataProvider é usado aqui
         if ($result['success']) {
             $message = $result['message'];
         } else {
@@ -143,7 +144,6 @@ function handleNewsCreate($data, $files, $dataProvider) {
         }
         
         // Gerar slug único
-        $newsRepository = new NewsRepository();
         $slug = $newsRepository->generateSlug($data['titulo']);
         
         // Processar upload da imagem
@@ -169,9 +169,8 @@ function handleNewsCreate($data, $files, $dataProvider) {
             'tags' => $data['tags'] ?? ''
         ];
         
-        // Salvar (simulado - em produção usar repository)
-        $newsId = $newsRepository->createNews($newsData);
-        return ['success' => true, 'id' => $newsId];
+        $newId = $dataProvider->createNews($newsData);
+        return $newId ? ['success' => true, 'id' => $newId] : ['success' => false, 'error' => 'Erro ao salvar notícia.'];
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao criar notícia: ' . $e->getMessage()];
@@ -201,7 +200,7 @@ function handleNewsUpdate($id, $data, $files, $dataProvider) {
         // Gerar slug se título mudou
         $currentNews = $dataProvider->getNewsById($id);
         $slug = ($currentNews && $currentNews['titulo'] === $data['titulo']) 
-            ? $currentNews['slug'] 
+            ? $currentNews['slug'] // Manter slug existente se o título não mudou
             : generateSlug($data['titulo']);
         
         // Processar upload da imagem se fornecida
@@ -231,8 +230,8 @@ function handleNewsUpdate($id, $data, $files, $dataProvider) {
             $newsData['imagem'] = $imagePath;
         }
         
-        // Salvar (simulado)
-        return ['success' => true];
+        $success = $dataProvider->updateNews($id, $newsData);
+        return $success ? ['success' => true] : ['success' => false, 'error' => 'Erro ao atualizar notícia.'];
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao atualizar notícia: ' . $e->getMessage()];
@@ -251,8 +250,8 @@ function handleNewsDelete($id, $dataProvider) {
             return ['success' => false, 'error' => 'Notícia não encontrada'];
         }
         
-        // Excluir (simulado)
-        return ['success' => true];
+        $success = $dataProvider->deleteNews($id);
+        return $success ? ['success' => true] : ['success' => false, 'error' => 'Erro ao excluir notícia.'];
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao excluir notícia: ' . $e->getMessage()];
@@ -272,9 +271,8 @@ function handleToggleFeatured($id, $dataProvider) {
         
         // Alternar destaque (simulado)
         $newStatus = !$news['destaque'];
-        $message = $newStatus ? 'Notícia marcada como destaque!' : 'Destaque removido da notícia!';
-        
-        return ['success' => true, 'message' => $message];
+        $success = $dataProvider->toggleNewsFeatured($id);
+        return $success ? ['success' => true, 'message' => 'Status de destaque atualizado.'] : ['success' => false, 'error' => 'Erro ao atualizar destaque.'];
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao atualizar notícia: ' . $e->getMessage()];

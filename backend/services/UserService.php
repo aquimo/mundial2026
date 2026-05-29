@@ -252,7 +252,7 @@ class UserService {
     public function updatePassword($userId, $currentPassword, $newPassword) {
         try {
             // Obter usuário atual
-            $user = $this->userRepository->findById($userId);
+            $user = $this->userRepository->find($userId);
             
             if (!$user) {
                 return ['success' => false, 'errors' => ['general' => 'Usuário não encontrado']];
@@ -331,7 +331,7 @@ class UserService {
             $expiration = time() + (30 * 24 * 60 * 60); // 30 dias
             
             setcookie('remember_token', $token, $expiration, '/', '', true, true);
-            // TODO: Salvar token no banco
+            // TODO: Salvar token no banco (ex: na tabela users ou em uma tabela dedicada de remember_tokens)
         }
     }
     
@@ -339,7 +339,7 @@ class UserService {
      * Atualizar sessão do usuário
      */
     private function updateUserSession($userId) {
-        $user = $this->userRepository->findById($userId);
+        $user = $this->userRepository->find($userId);
         if ($user) {
             $_SESSION['user'] = $this->sanitizeUserData($user);
         }
@@ -364,7 +364,7 @@ class UserService {
     private function validateRegistrationData($data) {
         $errors = [];
         
-        // Nome
+        // Nome (Proteção contra nulos)
         if (empty($data['nome']) || strlen($data['nome']) < 3) {
             $errors['nome'] = 'Nome deve ter pelo menos 3 caracteres';
         }
@@ -446,7 +446,7 @@ class UserService {
      * Obter username atual do usuário
      */
     private function getCurrentUserUsername($userId) {
-        $user = $this->userRepository->findById($userId);
+        $user = $this->userRepository->find($userId);
         return $user ? $user['username'] : null;
     }
     
@@ -455,7 +455,8 @@ class UserService {
      */
     private function sendVerificationEmail($email, $token) {
         // TODO: Implementar envio real de email
-        $verificationUrl = APP_URL . "/verify-email?token=" . $token;
+        $baseUrl = defined('APP_URL') ? APP_URL : 'http://localhost/mundial2026';
+        $verificationUrl = $baseUrl . "/verify-email?token=" . $token;
         
         // Log para debug
         error_log("Email de verificação enviado para {$email}: {$verificationUrl}");
@@ -468,7 +469,8 @@ class UserService {
      */
     private function sendPasswordResetEmail($email, $token) {
         // TODO: Implementar envio real de email
-        $resetUrl = APP_URL . "/reset-password?token=" . $token;
+        $baseUrl = defined('APP_URL') ? APP_URL : 'http://localhost/mundial2026';
+        $resetUrl = $baseUrl . "/reset-password?token=" . $token;
         
         // Log para debug
         error_log("Email de recuperação enviado para {$email}: {$resetUrl}");

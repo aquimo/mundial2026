@@ -4,6 +4,7 @@
  * Sistema com dados internos (JSON) - Sem APIs externas
  */
 
+require_once __DIR__ . '/../models/DataProvider.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/router.php';
 require_once __DIR__ . '/../controllers/AuthController.php';
@@ -21,6 +22,7 @@ $db = $database->connect();
 $authController = new AuthController($db);
 $favoritesController = new FavoritesController($db);
 $adminController = new AdminController($db);
+$dataProvider = new DataProvider();
 
 // Criar router
 $router = new Router();
@@ -31,7 +33,7 @@ $router->get('/', function() {
         'message' => 'Mundial 2026 API',
         'version' => '1.0.0',
         'status' => 'online',
-        'data_source' => 'internal_json',
+        'data_source' => 'MySQL',
         'endpoints' => [
             'GET /api/matches/live' => 'Jogos ao vivo (dados internos)',
             'GET /api/matches/today' => 'Jogos do dia (dados internos)',
@@ -59,41 +61,51 @@ $router->get('/', function() {
 
 // Rotas para jogos (dados internos)
 $router->get('/matches/live', function() {
-    jsonResponse([
-        'message' => 'Endpoint temporariamente desativado',
-        'note' => 'Sistema migrando para dados internos JSON'
-    ]);
+    try {
+        $matches = $GLOBALS['dataProvider']->getLiveMatches();
+        jsonResponse(['success' => true, 'matches' => $matches]);
+    } catch (Exception $e) {
+        jsonResponse(['error' => 'Erro ao buscar jogos ao vivo: ' . $e->getMessage()], 500);
+    }
 });
 
 $router->get('/matches/today', function() {
-    jsonResponse([
-        'message' => 'Endpoint temporariamente desativado',
-        'note' => 'Sistema migrando para dados internos JSON'
-    ]);
+    try {
+        $matches = $GLOBALS['dataProvider']->getTodayMatches();
+        jsonResponse(['success' => true, 'matches' => $matches]);
+    } catch (Exception $e) {
+        jsonResponse(['error' => 'Erro ao buscar jogos de hoje: ' . $e->getMessage()], 500);
+    }
 });
 
 // Rotas para classificação (calculada internamente)
 $router->get('/standings', function() {
-    jsonResponse([
-        'message' => 'Endpoint temporariamente desativado',
-        'note' => 'Sistema migrando para dados internos JSON'
-    ]);
+    try {
+        $standings = $GLOBALS['dataProvider']->getAllStandings();
+        jsonResponse(['success' => true, 'groups' => $standings]);
+    } catch (Exception $e) {
+        jsonResponse(['error' => 'Erro ao buscar classificações: ' . $e->getMessage()], 500);
+    }
 });
 
 // Rotas para times (dados internos)
 $router->get('/teams', function() {
-    jsonResponse([
-        'message' => 'Endpoint temporariamente desativado',
-        'note' => 'Sistema migrando para dados internos JSON'
-    ]);
+    try {
+        $teams = $GLOBALS['dataProvider']->getTeams();
+        jsonResponse(['success' => true, 'teams' => $teams]);
+    } catch (Exception $e) {
+        jsonResponse(['error' => 'Erro ao buscar seleções: ' . $e->getMessage()], 500);
+    }
 });
 
 // Rotas para jogadores (dados internos)
 $router->get('/players/{id}', function($id) {
-    jsonResponse([
-        'message' => 'Endpoint temporariamente desativado',
-        'note' => 'Sistema migrando para dados internos JSON'
-    ]);
+    try {
+        $players = $GLOBALS['dataProvider']->getPlayersByTeam($id);
+        jsonResponse(['success' => true, 'players' => $players]);
+    } catch (Exception $e) {
+        jsonResponse(['error' => 'Erro ao buscar jogadores: ' . $e->getMessage()], 500);
+    }
 });
 
 // Rotas de cache (desativado para dados internos)

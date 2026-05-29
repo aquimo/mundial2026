@@ -6,11 +6,11 @@ O projeto combina funcionalidades de portal esportivo, placar ao vivo, paginas d
 
 ## Estado Atual
 
-O Mundial26 esta em fase avancada de desenvolvimento. A prioridade atual e estabilizar a arquitetura, consolidar o MySQL como fonte principal de dados, alinhar documentacao e corrigir inconsistencias antes de iniciar novas funcionalidades complexas.
+O Mundial26 concluiu a **Etapa 9**, tornando-se uma plataforma interativa completa. O sistema agora conta com gestão de usuários, favoritos, notificações em tempo real, suporte multi-idioma e uma estrutura de PWA funcional.
 
 APIs externas como API-Football, Football-Data.org e similares nao fazem mais parte da arquitetura principal. O sistema deve ser sustentavel, administravel internamente e independente de integracoes externas automaticas.
 
-## Arquitetura Oficial
+## 🏗️ Arquitetura Oficial
 
 Fluxo oficial de dados:
 
@@ -47,7 +47,7 @@ Regras arquiteturais importantes:
 - Services concentram logica de negocio quando a regra ultrapassa uma consulta simples.
 - Controllers/API existem para rotas especificas, autenticacao, favoritos e admin, mas parte da aplicacao publica ainda usa paginas PHP diretamente com `DataProvider`.
 
-## Tecnologias
+## 🛠️ Tecnologias
 
 - PHP 8+
 - MySQL / MariaDB
@@ -58,6 +58,8 @@ Regras arquiteturais importantes:
 - WAMP em ambiente local
 - Service Worker / PWA
 - Arquivos JSON como fallback
+- **Segurança:** Argon2ID para senhas, CSRF Protection, Rate Limiting
+- **i18n:** Sistema de tradução contextual (PT, EN, ES, FR)
 
 Nao ha dependencias externas obrigatorias via Composer ou npm identificadas no estado atual do projeto.
 
@@ -225,6 +227,8 @@ mundial2026/
 ├── login.php
 ├── logout.php
 ├── profile.php
+├── favorites.php
+├── notifications.php
 ├── sitemap.php
 ├── robots.txt
 ├── manifest.json

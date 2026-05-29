@@ -11,6 +11,7 @@ requireAdmin();
 
 // Carregar classes necessárias
 require_once __DIR__ . '/../backend/models/DataProvider.php';
+require_once __DIR__ . '/../backend/repositories/MatchRepository.php'; // Para métodos específicos de match
 
 // Inicializar DataProvider
 $dataProvider = new DataProvider();
@@ -18,6 +19,7 @@ $dataProvider = new DataProvider();
 // Obter jogos ao vivo
 $liveMatches = $dataProvider->getLiveMatches();
 $allMatches = $dataProvider->getMatches();
+$matchRepository = new MatchRepository(); // Instanciar MatchRepository para ações diretas
 
 // Processar ações
 $message = '';
@@ -28,7 +30,7 @@ $matchId = $_GET['id'] ?? null;
 
 switch ($action) {
     case 'start':
-        $result = handleStartMatch($matchId, $dataProvider);
+        $result = handleStartMatch($matchId, $matchRepository);
         if ($result['success']) {
             $message = 'Jogo iniciado com sucesso!';
         } else {
@@ -37,7 +39,7 @@ switch ($action) {
         break;
         
     case 'update-status':
-        $result = handleUpdateStatus($matchId, $_POST, $dataProvider);
+        $result = handleUpdateStatus($matchId, $_POST, $matchRepository);
         if ($result['success']) {
             $message = 'Status atualizado com sucesso!';
         } else {
@@ -46,7 +48,7 @@ switch ($action) {
         break;
         
     case 'add-event':
-        $result = handleAddEvent($matchId, $_POST, $dataProvider);
+        $result = handleAddEvent($matchId, $_POST, $matchRepository);
         if ($result['success']) {
             $message = 'Evento adicionado com sucesso!';
         } else {
@@ -55,7 +57,7 @@ switch ($action) {
         break;
         
     case 'finish':
-        $result = handleFinishMatch($matchId, $_POST, $dataProvider);
+        $result = handleFinishMatch($matchId, $_POST, $matchRepository);
         if ($result['success']) {
             $message = 'Jogo finalizado com sucesso!';
         } else {
@@ -67,19 +69,19 @@ switch ($action) {
 /**
  * Funções de processamento
  */
-function handleStartMatch($matchId, $dataProvider) {
+function handleStartMatch($matchId, $matchRepository) {
     try {
         if (!$matchId) {
             return ['success' => false, 'error' => 'ID do jogo não informado'];
         }
         
-        $match = $dataProvider->getMatchById($matchId);
+        $match = $matchRepository->find($matchId);
         if (!$match) {
             return ['success' => false, 'error' => 'Jogo não encontrado'];
         }
         
-        // Iniciar jogo (simulado)
-        return ['success' => true];
+        $success = $matchRepository->updateStatus($matchId, 'ao_vivo');
+        return $success ? ['success' => true] : ['success' => false, 'error' => 'Erro ao iniciar o jogo.'];
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao iniciar jogo: ' . $e->getMessage()];
@@ -87,7 +89,7 @@ function handleStartMatch($matchId, $dataProvider) {
 }
 
 function handleUpdateStatus($matchId, $data, $dataProvider) {
-    try {
+    try { // DataProvider é usado aqui, mas MatchRepository é mais direto para status
         if (!$matchId) {
             return ['success' => false, 'error' => 'ID do jogo não informado'];
         }
@@ -97,8 +99,8 @@ function handleUpdateStatus($matchId, $data, $dataProvider) {
             return ['success' => false, 'error' => 'Status não informado'];
         }
         
-        // Atualizar status (simulado)
-        return ['success' => true];
+        $success = $dataProvider->updateMatch($matchId, ['status' => $status]);
+        return $success ? ['success' => true] : ['success' => false, 'error' => 'Erro ao atualizar o status.'];
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao atualizar status: ' . $e->getMessage()];
@@ -106,7 +108,7 @@ function handleUpdateStatus($matchId, $data, $dataProvider) {
 }
 
 function handleAddEvent($matchId, $data, $dataProvider) {
-    try {
+    try { // DataProvider é usado aqui, mas MatchRepository é mais direto para eventos
         if (!$matchId) {
             return ['success' => false, 'error' => 'ID do jogo não informado'];
         }
@@ -135,8 +137,8 @@ function handleAddEvent($matchId, $data, $dataProvider) {
             'descricao' => $data['descricao'] ?? ''
         ];
         
-        // Adicionar evento (simulado)
-        return ['success' => true, 'event' => $event];
+        $success = $matchRepository->addEvent($matchId, $event);
+        return $success ? ['success' => true] : ['success' => false, 'error' => 'Erro ao adicionar o evento.'];
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao adicionar evento: ' . $e->getMessage()];
@@ -144,7 +146,7 @@ function handleAddEvent($matchId, $data, $dataProvider) {
 }
 
 function handleFinishMatch($matchId, $data, $dataProvider) {
-    try {
+    try { // DataProvider é usado aqui, mas MatchRepository é mais direto para finalizar
         if (!$matchId) {
             return ['success' => false, 'error' => 'ID do jogo não informado'];
         }
@@ -156,8 +158,8 @@ function handleFinishMatch($matchId, $data, $dataProvider) {
             return ['success' => false, 'error' => 'Gols não podem ser negativos'];
         }
         
-        // Finalizar jogo (simulado)
-        return ['success' => true, 'result' => [$homeGoals, $awayGoals]];
+        $success = $dataProvider->updateMatch($matchId, ['status' => 'finalizado', 'golos_casa' => $homeGoals, 'golos_fora' => $awayGoals]);
+        return $success ? ['success' => true] : ['success' => false, 'error' => 'Erro ao finalizar o jogo.'];
         
     } catch (Exception $e) {
         return ['success' => false, 'error' => 'Erro ao finalizar jogo: ' . $e->getMessage()];
