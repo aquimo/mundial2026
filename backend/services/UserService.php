@@ -79,8 +79,10 @@ class UserService {
             //     return ['success' => false, 'errors' => ['general' => 'Muitas tentativas. Tente novamente mais tarde.']];
             // }
             
-            // Buscar usuário
-            $user = $this->userRepository->findByEmail($email);
+            // Buscar usuário por email ou username
+            $user = filter_var($email, FILTER_VALIDATE_EMAIL)
+                ? $this->userRepository->findByEmail($email)
+                : $this->userRepository->findByUsername($email);
             
             if (!$user) {
                 // $this->security->recordLoginAttempt($email, false); // SecuritySystem não implementado

@@ -9,6 +9,7 @@
 require_once __DIR__ . '/MatchEngine.php';
 require_once __DIR__ . '/TimelineEngine.php';
 require_once __DIR__ . '/StandingsEngine.php';
+require_once __DIR__ . '/../config/TournamentConfig.php';
 
 // Carregar providers e repositories
 require_once __DIR__ . '/../repositories/TeamRepository.php';
@@ -18,6 +19,7 @@ require_once __DIR__ . '/../repositories/GroupRepository.php';
 require_once __DIR__ . '/../repositories/StadiumRepository.php';
 require_once __DIR__ . '/../repositories/NewsRepository.php';
 require_once __DIR__ . '/../repositories/AdRepository.php'; // Adicionado
+require_once __DIR__ . '/../repositories/UserRepository.php'; // Adicionado
 
 class DataProvider {
     // Repositories
@@ -28,6 +30,7 @@ class DataProvider {
     private $stadiumRepository;
     private $newsRepository;
     private $adRepository; // Adicionado
+    private $userRepository; // Adicionado
     
     public function __construct() {
         $this->initializeRepositories();
@@ -44,6 +47,7 @@ class DataProvider {
         $this->stadiumRepository = new StadiumRepository();
         $this->newsRepository = new NewsRepository();
         $this->adRepository = new AdRepository(); // Adicionado
+        $this->userRepository = new UserRepository(); // Adicionado
     }
 
     /**
@@ -155,7 +159,26 @@ class DataProvider {
      * Obter todos os jogos
      */
     public function getMatches() {
-        return $this->matchRepository->allWithDetails();
+        $matches = $this->matchRepository->allWithDetails();
+        
+        // Normalizar para manter compatibilidade com o frontend (chaves do JSON)
+        foreach ($matches as &$match) {
+            if (!isset($match['data']) && isset($match['data_jogo'])) $match['data'] = $match['data_jogo'];
+            if (!isset($match['hora']) && isset($match['hora_jogo'])) $match['hora'] = $match['hora_jogo'];
+            if (!isset($match['equipa_casa']) && isset($match['equipa_casa_id'])) $match['equipa_casa'] = $match['equipa_casa_id'];
+            if (!isset($match['equipa_fora']) && isset($match['equipa_fora_id'])) $match['equipa_fora'] = $match['equipa_fora_id'];
+            if (!isset($match['estadio']) && isset($match['estadio_id'])) $match['estadio'] = $match['estadio_id'];
+            
+            // Reconstruir o objeto resultado esperado pelo frontend
+            if (!isset($match['resultado'])) {
+                $match['resultado'] = [
+                    'golos_casa' => $match['golos_casa'] ?? 0,
+                    'golos_fora' => $match['golos_fora'] ?? 0
+                ];
+            }
+        }
+        
+        return $matches;
     }
     
     /**
@@ -246,7 +269,31 @@ class DataProvider {
      * Obter todos os grupos
      */
     public function getGroups() {
-        return $this->groupRepository->all();
+        return $this->groupRepository->all(); // Agora sempre usa o repositório MySQL
+    }
+
+    public function getTournamentGroups() {
+        return TournamentConfig::groups();
+    }
+
+    public function getTournamentPhases() {
+        return TournamentConfig::phases();
+    }
+
+    public function createGroup($data) {
+        return $this->groupRepository->create($data);
+    }
+
+    public function updateGroup($id, $data) {
+        return $this->groupRepository->update($id, $data);
+    }
+
+    public function deleteGroup($id) {
+        return $this->groupRepository->delete($id);
+    }
+
+    public function getGroupById($id) {
+        return $this->groupRepository->find($id);
     }
     
     /**
@@ -386,6 +433,51 @@ class DataProvider {
         }
         
         return $matches;
+    }
+
+    /**
+     * Obter todos os usuários
+     */
+    public function getUsers() {
+        return $this->userRepository->all();
+    }
+
+    /**
+     * Obter usuário por ID
+     */
+    public function getUserById($id) {
+        return $this->userRepository->find($id);
+    }
+
+    /**
+     * Criar usuário
+     */
+    public function createUser($data) {
+        // Hash password before creating
+        if (isset($data['password'])) {
+            $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
+        }
+        return $this->userRepository->create($data);
+    }
+
+    /**
+     * Atualizar usuário
+     */
+    public function updateUser($id, $data) {
+        // Hash password if provided for update
+        if (isset($data['password']) && !empty($data['password'])) {
+            $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
+        } else {
+            unset($data['password']); // Don't update password if it's empty
+        }
+        return $this->userRepository->update($id, $data);
+    }
+
+    /**
+     * Excluir usuário
+     */
+    public function deleteUser($id) {
+        return $this->userRepository->delete($id);
     }
     
     /**
@@ -572,12 +664,106 @@ class DataProvider {
      */
     public function getAllStandings() {
         $standings = [];
-        $groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+        $groups = $this->getGroups();
         
         foreach ($groups as $group) {
-            $standings[$group] = $this->calculateGroupStandings($group);
+            $groupLetter = $group['nome'] ?? $group['grupo'] ?? null;
+            if ($groupLetter) {
+                $standings[$groupLetter] = $this->calculateGroupStandings($groupLetter);
+            }
         }
         
         return $standings;
+    }
+
+    public function getBestThirdPlacedTeams($limit = null) {
+        $thirds = [];
+        foreach ($this->getAllStandings() as $groupLetter => $standing) {
+            if (isset($standing[2])) {
+                $team = $standing[2];
+                $team['grupo_nome'] = $team['grupo_nome'] ?? $groupLetter;
+                $team['group_position'] = 3;
+                $thirds[] = $team;
+            }
+        }
+
+        usort($thirds, function($a, $b) {
+            foreach ([
+                ['key' => 'pontos', 'direction' => 'desc'],
+                ['key' => 'saldo', 'direction' => 'desc'],
+                ['key' => 'golos_marcados', 'direction' => 'desc'],
+                ['key' => 'fair_play_points', 'direction' => 'asc'],
+                ['key' => 'fifa_ranking', 'direction' => 'asc'],
+            ] as $criterion) {
+                $aValue = (int)($a[$criterion['key']] ?? 999999);
+                $bValue = (int)($b[$criterion['key']] ?? 999999);
+                if ($aValue === $bValue) continue;
+                return $criterion['direction'] === 'desc' ? $bValue <=> $aValue : $aValue <=> $bValue;
+            }
+            return strcmp($a['team_nome'] ?? '', $b['team_nome'] ?? '');
+        });
+
+        foreach ($thirds as $index => &$team) {
+            $team['third_place_rank'] = $index + 1;
+            $team['qualified_as_best_third'] = $index < TournamentConfig::BEST_THIRD_PLACED_QUALIFIERS;
+        }
+
+        return $limit ? array_slice($thirds, 0, $limit) : $thirds;
+    }
+
+    public function getKnockoutQualifiers() {
+        $qualifiers = [];
+        foreach ($this->getAllStandings() as $groupLetter => $standing) {
+            foreach ([0, 1] as $index) {
+                if (isset($standing[$index])) {
+                    $team = $standing[$index];
+                    $team['grupo_nome'] = $team['grupo_nome'] ?? $groupLetter;
+                    $team['group_position'] = $index + 1;
+                    $qualifiers[] = $team;
+                }
+            }
+        }
+
+        return array_merge(
+            $qualifiers,
+            $this->getBestThirdPlacedTeams(TournamentConfig::BEST_THIRD_PLACED_QUALIFIERS)
+        );
+    }
+
+    public function generateRoundOf32Bracket() {
+        $standings = $this->getAllStandings();
+        $bestThirds = $this->getBestThirdPlacedTeams(TournamentConfig::BEST_THIRD_PLACED_QUALIFIERS);
+        $matches = [];
+
+        foreach (TournamentConfig::defaultRoundOf32Slots() as $index => $slot) {
+            $matches[] = [
+                'match_number' => $index + 1,
+                'fase' => 'round_of_32',
+                'home' => $this->resolveBracketSlot($slot['home'], $standings, $bestThirds),
+                'away' => $this->resolveBracketSlot($slot['away'], $standings, $bestThirds),
+            ];
+        }
+
+        return $matches;
+    }
+
+    private function resolveBracketSlot($slot, $standings, $bestThirds) {
+        if ($slot['type'] === 'best_third') {
+            return $bestThirds[$slot['seed'] - 1] ?? [
+                'placeholder' => 'Melhor 3o #' . $slot['seed'],
+                'slot' => $slot,
+            ];
+        }
+
+        if ($slot['type'] === 'group_position') {
+            $group = $slot['group'];
+            $position = $slot['position'];
+            return $standings[$group][$position - 1] ?? [
+                'placeholder' => $position . $group,
+                'slot' => $slot,
+            ];
+        }
+
+        return ['placeholder' => 'A definir', 'slot' => $slot];
     }
 }

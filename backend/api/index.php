@@ -82,9 +82,38 @@ $router->get('/matches/today', function() {
 $router->get('/standings', function() {
     try {
         $standings = $GLOBALS['dataProvider']->getAllStandings();
-        jsonResponse(['success' => true, 'groups' => $standings]);
+        jsonResponse([
+            'success' => true,
+            'format' => [
+                'teams' => TournamentConfig::TOTAL_TEAMS,
+                'groups' => TournamentConfig::GROUP_COUNT,
+                'teams_per_group' => TournamentConfig::TEAMS_PER_GROUP,
+                'direct_qualifiers' => 24,
+                'best_third_qualifiers' => TournamentConfig::BEST_THIRD_PLACED_QUALIFIERS,
+                'knockout_qualifiers' => TournamentConfig::TOTAL_KNOCKOUT_QUALIFIERS,
+                'first_knockout_phase' => 'round_of_32',
+            ],
+            'groups' => $standings,
+            'best_thirds' => $GLOBALS['dataProvider']->getBestThirdPlacedTeams(),
+        ]);
     } catch (Exception $e) {
         jsonResponse(['error' => 'Erro ao buscar classificações: ' . $e->getMessage()], 500);
+    }
+});
+
+$router->get('/standings/best-thirds', function() {
+    try {
+        jsonResponse(['success' => true, 'teams' => $GLOBALS['dataProvider']->getBestThirdPlacedTeams()]);
+    } catch (Exception $e) {
+        jsonResponse(['error' => 'Erro ao buscar terceiros colocados: ' . $e->getMessage()], 500);
+    }
+});
+
+$router->get('/knockout/round-of-32', function() {
+    try {
+        jsonResponse(['success' => true, 'matches' => $GLOBALS['dataProvider']->generateRoundOf32Bracket()]);
+    } catch (Exception $e) {
+        jsonResponse(['error' => 'Erro ao gerar 16-avos: ' . $e->getMessage()], 500);
     }
 });
 

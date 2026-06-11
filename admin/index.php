@@ -89,18 +89,13 @@ $recentNews = array_slice($dataProvider->getNews(), 0, 5);
                         <span>Jogadores</span>
                     </a>
                 </li>
-                <li>
+                <!-- <li>
                     <a href="groups.php">
                         <i class="fas fa-layer-group"></i>
                         <span>Grupos</span>
                     </a>
                 </li>
-                <li>
-                    <a href="stadiums.php">
-                        <i class="fas fa-stadium"></i>
-                        <span>Estádios</span>
-                    </a>
-                </li>
+                <li><a href="stadiums.php"><i class="fas fa-university"></i><span>Estádios</span></a></li>
                 <li>
                     <a href="news.php">
                         <i class="fas fa-newspaper"></i>
@@ -113,18 +108,8 @@ $recentNews = array_slice($dataProvider->getNews(), 0, 5);
                         <span>Publicidade</span>
                     </a>
                 </li>
-                <li>
-                    <a href="users.php">
-                        <i class="fas fa-user-cog"></i>
-                        <span>Usuários</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="settings.php">
-                        <i class="fas fa-cog"></i>
-                        <span>Configurações</span>
-                    </a>
-                </li>
+                <li><a href="users.php"><i class="fas fa-user-cog"></i><span>Usuários</span></a></li>
+                <li><a href="settings.php"><i class="fas fa-cog"></i><span>Configurações</span></a></li>
             </ul>
         </nav>
         

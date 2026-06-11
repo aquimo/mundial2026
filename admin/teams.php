@@ -14,9 +14,11 @@ requireAdmin();
 
 // Carregar classes necessárias
 require_once __DIR__ . '/../backend/models/DataProvider.php';
+require_once __DIR__ . '/../backend/config/TournamentConfig.php';
 
 // Inicializar DataProvider
 $dataProvider = new DataProvider();
+$tournamentGroups = TournamentConfig::groups();
 
 // Obter parâmetros da URL
 $action = $_GET['action'] ?? 'list';
@@ -91,14 +93,14 @@ function handleTeamCreate($data, $files, $dataProvider) {
         }
         
         // Validar grupo
-        if (!in_array($data['grupo'], ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'])) {
+        if (!TournamentConfig::isValidGroup($data['grupo'])) {
             throw new Exception('Grupo inválido');
         }
         
         // Verificar se existem grupos cadastrados no sistema
         $allGroups = $dataProvider->getGroups();
         if (empty($allGroups)) {
-            throw new Exception('Nenhum grupo cadastrado no sistema. Por favor, cadastre os grupos (A-H) primeiro.');
+            throw new Exception('Nenhum grupo cadastrado no sistema. Por favor, cadastre os grupos (A-L) primeiro.');
         }
         
         // Obter o ID do grupo
@@ -128,6 +130,7 @@ function handleTeamCreate($data, $files, $dataProvider) {
             'grupo_id' => $group['id'], // Passar grupo_id em vez de grupo
             'treinador' => $data['treinador'],
             'titulos_mundial' => (int)($data['titulos_mundial'] ?? 0),
+            'fifa_ranking' => (int)($data['fifa_ranking'] ?? 999),
             'logo' => $logoPath ?: 'default-logo.png',
             'descricao' => $data['descricao'] ?? ''
         ];
@@ -157,14 +160,14 @@ function handleTeamUpdate($id, $data, $files, $dataProvider) {
         }
         
         // Validar grupo
-        if (!in_array($data['grupo'], ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'])) {
+        if (!TournamentConfig::isValidGroup($data['grupo'])) {
             throw new Exception('Grupo inválido');
         }
         
         // Verificar se existem grupos cadastrados no sistema
         $allGroups = $dataProvider->getGroups();
         if (empty($allGroups)) {
-            throw new Exception('Nenhum grupo cadastrado no sistema. Por favor, cadastre os grupos (A-H) primeiro.');
+            throw new Exception('Nenhum grupo cadastrado no sistema. Por favor, cadastre os grupos (A-L) primeiro.');
         }
 
         // Obter o ID do grupo
@@ -193,6 +196,7 @@ function handleTeamUpdate($id, $data, $files, $dataProvider) {
             'grupo_id' => $group['id'], // Passar grupo_id em vez de grupo
             'treinador' => $data['treinador'],
             'titulos_mundial' => (int)($data['titulos_mundial'] ?? 0),
+            'fifa_ranking' => (int)($data['fifa_ranking'] ?? 999),
             'descricao' => $data['descricao'] ?? ''
         ];
         
@@ -468,7 +472,7 @@ function getGroupStats($teams, $group) {
                 <section class="group-stats-section">
                     <h2>Estatísticas dos Grupos</h2>
                     <div class="stats-grid">
-                        <?php foreach (['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] as $group): ?>
+                        <?php foreach ($tournamentGroups as $group): ?>
                             <?php $stats = getGroupStats($teamsList, $group); ?>
                             <div class="stat-card group-stat">
                                 <div class="stat-icon">
@@ -498,7 +502,7 @@ function getGroupStats($teams, $group) {
                             </div>
                             <select class="filter-select" id="filterGroup">
                                 <option value="">Todos os Grupos</option>
-                                <?php foreach (['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] as $group): ?>
+                                <?php foreach ($tournamentGroups as $group): ?>
                                     <option value="<?php echo $group; ?>">Grupo <?php echo $group; ?></option>
                                 <?php endforeach; ?>
                             </select>
@@ -538,6 +542,10 @@ function getGroupStats($teams, $group) {
                                         <div class="detail-item">
                                             <i class="fas fa-trophy"></i>
                                             <span><?php echo $team['titulos_mundial']; ?> título(s) mundial</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="fas fa-ranking-star"></i>
+                                            <span>Ranking FIFA: <?php echo (int)($team['fifa_ranking'] ?? 999); ?></span>
                                         </div>
                                         <?php if ($team['descricao']): ?>
                                             <div class="team-description">
@@ -581,7 +589,7 @@ function getGroupStats($teams, $group) {
                                         <label for="grupo">Grupo *</label>
                                         <select name="grupo" id="grupo" required>
                                             <option value="">Selecione...</option>
-                                            <?php foreach (['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] as $group): ?>
+                                            <?php foreach ($tournamentGroups as $group): ?>
                                                 <option value="<?php echo $group; ?>" <?php echo ($team['grupo'] ?? '') === $group ? 'selected' : ''; ?>>
                                                     Grupo <?php echo $group; ?>
                                                 </option>
@@ -598,8 +606,12 @@ function getGroupStats($teams, $group) {
                                         <label for="titulos_mundial">Títulos Mundiais</label>
                                         <input type="number" id="titulos_mundial" name="titulos_mundial" value="<?php echo $team['titulos_mundial'] ?? 0; ?>" min="0">
                                     </div>
-                                </div>
 
+                                    <div class="form-group">
+                                        <label for="fifa_ranking">Ranking FIFA</label>
+                                        <input type="number" id="fifa_ranking" name="fifa_ranking" value="<?php echo $team['fifa_ranking'] ?? 999; ?>" min="1">
+                                    </div>
+                                </div>
                                 <!-- Coluna Direita -->
                                 <div class="form-column">
                                     <div class="form-group">

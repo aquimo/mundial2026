@@ -19,7 +19,7 @@ class PlayerRepository extends BaseRepository {
                        g.nome as grupo_nome
                 FROM players p
                 LEFT JOIN teams t ON p.team_id = t.id
-                LEFT JOIN groups g ON t.grupo_id = g.id
+                LEFT JOIN `groups` g ON t.grupo_id = g.id
                 ORDER BY g.nome, t.nome, 
                          CASE p.posicao 
                             WHEN 'Goleiro' THEN 1
@@ -45,7 +45,7 @@ class PlayerRepository extends BaseRepository {
                        g.nome as grupo_nome
                 FROM players p
                 LEFT JOIN teams t ON p.team_id = t.id
-                LEFT JOIN groups g ON t.grupo_id = g.id
+                LEFT JOIN `groups` g ON t.grupo_id = g.id
                 WHERE p.id = :id
                 LIMIT 1";
         
@@ -86,7 +86,7 @@ class PlayerRepository extends BaseRepository {
                        g.nome as grupo_nome
                 FROM players p
                 LEFT JOIN teams t ON p.team_id = t.id
-                LEFT JOIN groups g ON t.grupo_id = g.id
+                LEFT JOIN `groups` g ON t.grupo_id = g.id
                 WHERE p.posicao = :posicao
                 ORDER BY t.nome, p.numero";
         
@@ -111,7 +111,7 @@ class PlayerRepository extends BaseRepository {
                        t.nome as time_nome, t.slug as time_slug, t.logo as time_logo
                 FROM players p
                 LEFT JOIN teams t ON p.team_id = t.id
-                LEFT JOIN groups g ON t.grupo_id = g.id
+                LEFT JOIN `groups` g ON t.grupo_id = g.id
                 WHERE g.nome = :grupo_nome
                 ORDER BY g.nome, t.nome, 
                          CASE p.posicao 
@@ -144,7 +144,7 @@ class PlayerRepository extends BaseRepository {
                        END as relevancia
                 FROM players p
                 LEFT JOIN teams t ON p.team_id = t.id
-                LEFT JOIN groups g ON t.grupo_id = g.id
+                LEFT JOIN `groups` g ON t.grupo_id = g.id
                 WHERE p.nome LIKE :term_contains 
                    OR p.descricao LIKE :term_contains
                 ORDER BY relevancia DESC, t.nome, p.numero";

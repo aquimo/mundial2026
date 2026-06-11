@@ -8,8 +8,14 @@ session_start();
 require_once __DIR__ . '/admin/auth.php';
 requireAdmin();
 
-header('Location: admin/index.php');
-exit;
+// Tratar logout no servidor para evitar depender apenas de JS
+if (isset($_GET['logout'])) {
+    // Limpar sessão e redirecionar para tela de login do admin
+    session_unset();
+    session_destroy();
+    header('Location: admin/login.php');
+    exit;
+}
 
 // Verificar se está logado e é admin
 // Compatibilidade: o dashboard oficial fica em /admin/index.php.
@@ -291,10 +297,10 @@ $stats = $statsResult['success'] ? $statsResult['stats'] : [];
                 <div class="admin-header-content">
                     <div class="admin-title">🏆 Dashboard Admin</div>
                     <div class="admin-user">
-                        <span>👤 <?php echo htmlspecialchars($_SESSION['username']); ?></span>
+                        <span>👤 <?php echo htmlspecialchars($_SESSION['username'] ?? 'Admin'); ?></span>
                         <a href="index.php" class="btn-admin btn-primary">Ver Site</a>
                         <a href="admin/news.php" class="btn-admin btn-success">📰 Notícias</a>
-                    <a href="jogos.php" class="btn-admin btn-success">⚽ Jogos</a>
+                        <a href="jogos.php" class="btn-admin btn-success">⚽ Jogos</a>
                         <a href="?logout=1" class="btn-admin btn-danger">Sair</a>
                     </div>
                 </div>
@@ -315,104 +321,118 @@ $stats = $statsResult['success'] ? $statsResult['stats'] : [];
 
         <!-- Main Content -->
         <main class="admin-content">
-            <!-- Estatísticas -->
-            <section id="dashboard">
-                <h2 class="section-title">📊 Estatísticas do Sistema</h2>
-                
+            <section id="dashboard" class="admin-section">
+                <div class="section-title">Visão Geral</div>
                 <div class="stats-grid">
                     <div class="stat-card">
+                        <div class="stat-icon">⚽</div>
+                        <div class="stat-value"><?php echo intval($stats['matches_today'] ?? 0); ?></div>
+                        <div class="stat-label">Jogos Hoje</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📰</div>
+                        <div class="stat-value"><?php echo intval($stats['news_count'] ?? 0); ?></div>
+                        <div class="stat-label">Notícias</div>
+                    </div>
+                    <div class="stat-card">
                         <div class="stat-icon">👥</div>
-                        <div class="stat-value"><?php echo number_format($stats['total_users'] ?? 0); ?></div>
-                        <div class="stat-label">Total de Usuários</div>
+                        <div class="stat-value"><?php echo intval($stats['users_count'] ?? 0); ?></div>
+                        <div class="stat-label">Usuários</div>
                     </div>
-                    
-                    <div class="stat-card">
-                        <div class="stat-icon">📈</div>
-                        <div class="stat-value">+<?php echo number_format($stats['users_today'] ?? 0); ?></div>
-                        <div class="stat-label">Novos Usuários Hoje</div>
-                    </div>
-                    
-                    <div class="stat-card">
-                        <div class="stat-icon">⭐</div>
-                        <div class="stat-value"><?php echo number_format($stats['total_favorites'] ?? 0); ?></div>
-                        <div class="stat-label">Total de Favoritos</div>
-                    </div>
-                    
                     <div class="stat-card">
                         <div class="stat-icon">💾</div>
-                        <div class="stat-value"><?php echo $stats['cache_size'] ?? '0 B'; ?></div>
-                        <div class="stat-label">Tamanho do Cache</div>
-                    </div>
-                </div>
-
-                <!-- Times Mais Favoritados -->
-                <div class="admin-section">
-                    <h3 class="section-title">⭐ Times Mais Favoritados</h3>
-                    <div class="table-container">
-                        <table class="admin-table">
-                            <thead>
-                                <tr>
-                                    <th>Time</th>
-                                    <th>Favoritos</th>
-                                    <th>Popularidade</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <?php if (!empty($stats['top_favorites'])): ?>
-                                    <?php foreach ($stats['top_favorites'] as $team): ?>
-                                        <tr>
-                                            <td><?php echo htmlspecialchars($team['team_name']); ?></td>
-                                            <td><?php echo number_format($team['count']); ?></td>
-                                            <td>
-                                                <div style="background: #e9ecef; border-radius: 10px; overflow: hidden; height: 20px;">
-                                                    <div style="background: #1e3c72; width: <?php echo min($team['count'] * 10, 100); ?>%; height: 100%;"></div>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    <?php endforeach; ?>
-                                <?php else: ?>
-                                    <tr>
-                                        <td colspan="3">Nenhum favorito registrado</td>
-                                    </tr>
-                                <?php endif; ?>
-                            </tbody>
-                        </table>
+                        <div class="stat-value"><?php echo intval($stats['cache_size_kb'] ?? 0); ?> KB</div>
+                        <div class="stat-label">Cache</div>
                     </div>
                 </div>
             </section>
 
-            <!-- Logs do Sistema -->
-            <section id="logs">
-                <h2 class="section-title">📋 Logs do Sistema</h2>
-                <div class="admin-section">
-                    <?php
-                    $logsResult = $adminController->getSystemLogs(10);
-                    $logs = $logsResult['success'] ? $logsResult['logs'] : [];
-                    ?>
-                    
-                    <?php if (!empty($logs)): ?>
-                        <?php foreach ($logs as $log): ?>
-                            <div class="log-entry <?php echo strtolower($log['level']); ?>">
-                                <div class="log-time"><?php echo $log['timestamp']; ?></div>
-                                <span class="log-level"><?php echo $log['level']; ?></span>
-                                <?php echo htmlspecialchars($log['message']); ?>
-                            </div>
-                        <?php endforeach; ?>
-                    <?php else: ?>
-                        <p>Nenhum log disponível</p>
-                    <?php endif; ?>
+            <section id="users" class="admin-section">
+                <div class="section-title">Últimos Usuários</div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuário</th>
+                                <th>Email</th>
+                                <th>Registro</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                            $recentUsers = $adminController->getRecentUsers(5);
+                            foreach ($recentUsers as $u): ?>
+                                <tr>
+                                    <td><?php echo intval($u['id']); ?></td>
+                                    <td><?php echo htmlspecialchars($u['username']); ?></td>
+                                    <td><?php echo htmlspecialchars($u['email']); ?></td>
+                                    <td><?php echo htmlspecialchars($u['created_at']); ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="favorites" class="admin-section">
+                <div class="section-title">Favoritos Recentes</div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuário</th>
+                                <th>Item</th>
+                                <th>Tipo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                            $favs = $adminController->getRecentFavorites(8);
+                            foreach ($favs as $f): ?>
+                                <tr>
+                                    <td><?php echo intval($f['id']); ?></td>
+                                    <td><?php echo htmlspecialchars($f['username']); ?></td>
+                                    <td><?php echo htmlspecialchars($f['item_name']); ?></td>
+                                    <td><?php echo htmlspecialchars($f['item_type']); ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="logs" class="admin-section">
+                <div class="section-title">Últimos Logs</div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Hora</th>
+                                <th>Nível</th>
+                                <th>Mensagem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                            $logs = $adminController->getRecentLogs(15);
+                            foreach ($logs as $l): ?>
+                                <tr>
+                                    <td><?php echo htmlspecialchars($l['created_at']); ?></td>
+                                    <td><?php echo htmlspecialchars($l['level']); ?></td>
+                                    <td><?php echo htmlspecialchars($l['message']); ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
                 </div>
             </section>
         </main>
     </div>
 
     <script>
-        // Logout
-        <?php if (isset($_GET['logout'])): ?>
-            window.location.href = 'login.php';
-        <?php endif; ?>
-
-        // Navegação suave
+        // Gerenciar estado ativo do menu; funciona sem reload.
         document.querySelectorAll('.admin-nav a').forEach(link => {
             link.addEventListener('click', function(e) {
                 // Remover active de todos
@@ -422,10 +442,23 @@ $stats = $statsResult['success'] ? $statsResult['stats'] : [];
             });
         });
 
-        // Atualizações automáticas
+        // Opcional: evitar recarregamento constante enquanto o usuário interage com o painel
+        let isInteracting = false;
+        document.addEventListener('mousemove', () => isInteracting = true);
+        document.addEventListener('keydown', () => isInteracting = true);
+
         setInterval(() => {
-            location.reload();
-        }, 60000); // Atualizar a cada 1 minuto
+            if (!isInteracting) {
+                fetch(window.location.href, { method: 'GET', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                    .then(resp => {
+                        if (resp.ok) {
+                            // apenas atualizar a página completa para evitar inconsistências do menu em operações críticas
+                            location.reload();
+                        }
+                    }).catch(()=>{});
+            }
+            isInteracting = false;
+        }, 60000); // Atualizar a cada 1 minuto se não houver interação
     </script>
 </body>
 </html>

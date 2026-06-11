@@ -2,111 +2,163 @@
     "stadiums": [
         {
             "id": 1,
-            "nome": "MetLife Stadium",
-            "cidade": "East Rutherford",
-            "pais": "Estados Unidos",
-            "capacidade": 82500,
-            "imagem": "metlife_stadium.jpg",
+            "nome": "Estadio Azteca",
+            "cidade": "Cidade do México",
+            "pais": "México",
+            "capacidade": 87523,
+            "imagem": "estadio_azteca.jpg",
+            "descricao": "Primeiro estádio da história a receber três Copas do Mundo (1970, 1986 e 2026).",
             "jogos_ids": [1]
         },
         {
             "id": 2,
+            "nome": "Estadio BBVA",
+            "cidade": "Monterrey",
+            "pais": "México",
+            "capacidade": 53500,
+            "imagem": "estadio_bbva.jpg",
+            "descricao": "Casa do Monterrey, conhecido pela arquitetura moderna e vista para as montanhas.",
+            "jogos_ids": [2]
+        },
+        {
+            "id": 3,
+            "nome": "Estadio Akron",
+            "cidade": "Guadalajara",
+            "pais": "México",
+            "capacidade": 49850,
+            "imagem": "estadio_akron.jpg",
+            "descricao": "Estádio moderno inaugurado em 2010, casa do Chivas Guadalajara.",
+            "jogos_ids": [3]
+        },
+        {
+            "id": 4,
+            "nome": "MetLife Stadium",
+            "cidade": "Nova Jérsia",
+            "pais": "Estados Unidos",
+            "capacidade": 82500,
+            "imagem": "metlife_stadium.jpg",
+            "descricao": "Receberá a final do Mundial 2026; também recebe NFL e grandes eventos internacionais.",
+            "jogos_ids": [4]
+        },
+        {
+            "id": 5,
             "nome": "SoFi Stadium",
             "cidade": "Los Angeles",
             "pais": "Estados Unidos",
             "capacidade": 70000,
             "imagem": "sofi_stadium.jpg",
-            "jogos_ids": [2]
-        },
-        {
-            "id": 3,
-            "nome": "Rose Bowl Stadium",
-            "cidade": "Pasadena",
-            "pais": "Estados Unidos",
-            "capacidade": 90000,
-            "imagem": "rose_bowl.jpg",
-            "jogos_ids": [3]
-        },
-        {
-            "id": 4,
-            "nome": "Lumen Field",
-            "cidade": "Seattle",
-            "pais": "Estados Unidos",
-            "capacidade": 68000,
-            "imagem": "lumen_field.jpg",
-            "jogos_ids": [4]
-        },
-        {
-            "id": 5,
-            "nome": "AT&T Stadium",
-            "cidade": "Arlington",
-            "pais": "Estados Unidos",
-            "capacidade": 80000,
-            "imagem": "att_stadium.jpg",
+            "descricao": "Um dos estádios mais tecnológicos do mundo, inaugurado em 2020.",
             "jogos_ids": [5]
         },
         {
             "id": 6,
-            "nome": "NRG Stadium",
-            "cidade": "Houston",
+            "nome": "AT&T Stadium",
+            "cidade": "Dallas",
             "pais": "Estados Unidos",
-            "capacidade": 72000,
-            "imagem": "nrg_stadium.jpg",
+            "capacidade": 80000,
+            "imagem": "att_stadium.jpg",
+            "descricao": "Conhecido pelo enorme ecrã suspenso e pela capacidade expansível.",
             "jogos_ids": [6]
         },
         {
             "id": 7,
-            "nome": "Allianz Field",
-            "cidade": "Minneapolis",
-            "pais": "Estados Unidos",
-            "capacidade": 19500,
-            "imagem": "allianz_field.jpg",
-            "jogos_ids": [7]
-        },
-        {
-            "id": 8,
-            "nome": "Levi's Stadium",
-            "cidade": "Santa Clara",
-            "pais": "Estados Unidos",
-            "capacidade": 68000,
-            "imagem": "levis_stadium.jpg",
-            "jogos_ids": [8]
-        },
-        {
-            "id": 9,
-            "nome": "Hard Rock Stadium",
-            "cidade": "Miami Gardens",
-            "pais": "Estados Unidos",
-            "capacidade": 65000,
-            "imagem": "hard_rock_stadium.jpg",
-            "jogos_ids": [9]
-        },
-        {
-            "id": 10,
-            "nome": "Gillette Stadium",
-            "cidade": "Foxborough",
-            "pais": "Estados Unidos",
-            "capacidade": 66000,
-            "imagem": "gillette_stadium.jpg",
-            "jogos_ids": [10]
-        },
-        {
-            "id": 11,
-            "nome": "Lincoln Financial Field",
-            "cidade": "Philadelphia",
-            "pais": "Estados Unidos",
-            "capacidade": 69000,
-            "imagem": "lincoln_field.jpg",
-            "jogos_ids": [11]
-        },
-        {
-            "id": 12,
             "nome": "Mercedes-Benz Stadium",
             "cidade": "Atlanta",
             "pais": "Estados Unidos",
             "capacidade": 71000,
             "imagem": "mercedes_stadium.jpg",
+            "descricao": "Possui teto retrátil inovador e certificação ambiental de destaque.",
+            "jogos_ids": [7]
+        },
+        {
+            "id": 8,
+            "nome": "NRG Stadium",
+            "cidade": "Houston",
+            "pais": "Estados Unidos",
+            "capacidade": 72000,
+            "imagem": "nrg_stadium.jpg",
+            "descricao": "Primeiro estádio da NFL com teto retrátil no Texas.",
+            "jogos_ids": [8]
+        },
+        {
+            "id": 9,
+            "nome": "Hard Rock Stadium",
+            "cidade": "Miami",
+            "pais": "Estados Unidos",
+            "capacidade": 65000,
+            "imagem": "hard_rock_stadium.jpg",
+            "descricao": "Sede frequente de Super Bowls e torneios internacionais.",
+            "jogos_ids": [9]
+        },
+        {
+            "id": 10,
+            "nome": "Lincoln Financial Field",
+            "cidade": "Filadélfia",
+            "pais": "Estados Unidos",
+            "capacidade": 69000,
+            "imagem": "lincoln_field.jpg",
+            "descricao": "Casa do Philadelphia Eagles, conhecido pela forte atmosfera dos adeptos.",
+            "jogos_ids": [10]
+        },
+        {
+            "id": 11,
+            "nome": "Lumen Field",
+            "cidade": "Seattle",
+            "pais": "Estados Unidos",
+            "capacidade": 69000,
+            "imagem": "lumen_field.jpg",
+            "descricao": "Famoso pelo ambiente extremamente barulhento dos torcedores.",
+            "jogos_ids": [11]
+        },
+        {
+            "id": 12,
+            "nome": "Levi's Stadium",
+            "cidade": "São Francisco Bay Area",
+            "pais": "Estados Unidos",
+            "capacidade": 68500,
+            "imagem": "levis_stadium.jpg",
+            "descricao": "Estádio moderno localizado no Vale do Silício.",
             "jogos_ids": [12]
+        },
+        {
+            "id": 13,
+            "nome": "Gillette Stadium",
+            "cidade": "Boston",
+            "pais": "Estados Unidos",
+            "capacidade": 65000,
+            "imagem": "gillette_stadium.jpg",
+            "descricao": "Casa do New England Patriots e palco de grandes eventos internacionais.",
+            "jogos_ids": []
+        },
+        {
+            "id": 14,
+            "nome": "Arrowhead Stadium",
+            "cidade": "Kansas City",
+            "pais": "Estados Unidos",
+            "capacidade": 76000,
+            "imagem": "arrowhead_stadium.jpg",
+            "descricao": "Reconhecido pelo recorde de ruído da torcida no futebol americano.",
+            "jogos_ids": []
+        },
+        {
+            "id": 15,
+            "nome": "BC Place",
+            "cidade": "Vancouver",
+            "pais": "Canadá",
+            "capacidade": 54500,
+            "imagem": "bc_place.jpg",
+            "descricao": "Estádio coberto multifuncional e um dos principais do Canadá.",
+            "jogos_ids": []
+        },
+        {
+            "id": 16,
+            "nome": "BMO Field",
+            "cidade": "Toronto",
+            "pais": "Canadá",
+            "capacidade": 45000,
+            "imagem": "bmo_field.jpg",
+            "descricao": "Principal estádio de futebol do Canadá, ampliado para o Mundial 2026.",
+            "jogos_ids": []
         }
     ]
 }

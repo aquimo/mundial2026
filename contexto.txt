@@ -1,0 +1,419 @@
+URGENTE — EXISTE UM ERRO ESTRUTURAL GRAVE NA MODELAGEM DO MUNDIAL26.
+
+⚠️ O sistema foi concebido seguindo o modelo antigo da Copa do Mundo (32 seleções / 8 grupos), mas a Copa do Mundo FIFA 2026 utilizará:
+
+# FORMATO OFICIAL FIFA 2026
+
+✅ 48 seleções
+✅ 12 grupos (A até L)
+✅ 4 equipes por grupo
+✅ avançam:
+
+* os 2 primeiros de cada grupo
+* os 8 melhores terceiros colocados
+
+Total:
+32 equipes classificadas para o mata-mata.
+
+⚠️ O mata-mata NÃO começa mais nas oitavas.
+⚠️ Agora existe uma nova fase:
+
+# 16-avos de final (Round of 32)
+
+Fluxo correto:
+
+* Fase de grupos
+* 16-avos de final
+* Oitavas
+* Quartas
+* Semi
+* Final
+
+---
+
+# 🚨 PROBLEMA ATUAL
+
+O sistema inteiro ainda está baseado no modelo antigo:
+
+❌ 32 equipes
+❌ 8 grupos
+❌ cálculo incorreto classificação
+❌ lógica incorreta melhores terceiros
+❌ tabela inadequada
+❌ mata-mata errado
+❌ fases erradas
+❌ estrutura backend errada
+❌ estrutura MySQL inadequada
+
+⚠️ Isso afeta:
+
+* backend
+* frontend
+* dashboard
+* banco de dados
+* classificações
+* fixtures
+* cálculos
+* APIs internas
+* DataProvider
+* geração do mata-mata
+* jogos ao vivo
+* estatísticas
+* SEO dinâmico
+* widgets
+
+---
+
+# 🎯 OBJETIVO PRINCIPAL
+
+Refatorar COMPLETAMENTE o sistema para suportar corretamente o formato oficial da FIFA World Cup 2026.
+
+⚠️ Isso é prioridade máxima arquitetural.
+
+---
+
+# 🔥 ETAPA 1 — REFATORAÇÃO ESTRUTURAL GLOBAL
+
+Atualizar todo o sistema para:
+
+✅ 48 seleções
+✅ 12 grupos (A-L)
+✅ 32 classificados ao mata-mata
+✅ 16-avos adicionados
+✅ cálculo oficial FIFA
+
+---
+
+# 🔥 ETAPA 2 — ATUALIZAR BANCO DE DADOS MYSQL
+
+Verificar e refatorar:
+
+* groups
+* matches
+* standings
+* knockout
+* fixtures
+* statistics
+
+---
+
+# 📌 ALTERAÇÕES NECESSÁRIAS
+
+Garantir suporte:
+
+* grupos A-L
+* 48 equipes
+* ranking terceiros colocados
+* novas fases eliminatórias
+
+---
+
+# 🔥 ETAPA 3 — REFATORAR ENUMS E FASES
+
+Atualizar todas fases do sistema.
+
+Adicionar:
+
+```text
+round_of_32
+```
+
+ou equivalente.
+
+Fluxo correto:
+
+```text
+group_stage
+round_of_32
+round_of_16
+quarter_final
+semi_final
+third_place
+final
+```
+
+⚠️ Remover lógica antiga baseada em 16 equipes classificadas.
+
+---
+
+# 🔥 ETAPA 4 — CLASSIFICAÇÃO OFICIAL FIFA
+
+Implementar corretamente os critérios oficiais FIFA.
+
+---
+
+# 📌 CRITÉRIOS OFICIAIS — FASE DE GRUPOS
+
+## PRIMEIRO PASSO
+
+1. maior número de pontos nos confrontos diretos
+2. saldo de gols nos confrontos diretos
+3. gols marcados nos confrontos diretos
+
+---
+
+## SEGUNDO PASSO
+
+1. saldo de gols geral
+2. gols marcados geral
+3. fair play
+
+---
+
+## TERCEIRO PASSO
+
+1. ranking FIFA
+
+---
+
+# ⚠️ IMPORTANTE
+
+Implementar exatamente nesta ordem.
+
+---
+
+# 🔥 ETAPA 5 — FAIR PLAY
+
+Adicionar suporte completo a fair play.
+
+---
+
+# 📌 CALCULAR:
+
+* amarelos
+* vermelho indireto
+* vermelho direto
+* cartões comissão técnica
+
+Criar campos necessários.
+
+---
+
+# 🔥 ETAPA 6 — RANKING FIFA
+
+Adicionar suporte para:
+
+```text
+fifa_ranking
+```
+
+em:
+
+* teams
+* classificação
+* desempates
+
+---
+
+# 🔥 ETAPA 7 — MELHORES TERCEIROS
+
+Implementar sistema oficial FIFA.
+
+Selecionar:
+
+* 8 melhores terceiros colocados
+
+Critérios:
+
+1. pontos
+2. saldo gols
+3. gols marcados
+4. fair play
+5. ranking FIFA
+
+---
+
+# ⚠️ ISSO É CRÍTICO
+
+Atualmente o sistema provavelmente:
+
+* ignora terceiros
+* calcula errado
+* gera mata-mata incorreto
+
+---
+
+# 🔥 ETAPA 8 — GERAÇÃO DO MATA-MATA
+
+Refatorar completamente geração automática.
+
+Agora:
+
+* 24 classificados diretos
+* 8 terceiros melhores
+* total 32
+
+Gerar:
+
+* 16 jogos na primeira fase eliminatória
+
+---
+
+# 📌 NOVA FASE
+
+Adicionar:
+
+## 16-avos de final
+
+Exemplos:
+
+* 1A vs terceiro melhor
+* 2B vs 2F
+  etc.
+
+⚠️ Criar lógica flexível.
+
+---
+
+# 🔥 ETAPA 9 — FRONTEND
+
+Atualizar completamente:
+
+* tabela grupos
+* visualização classificação
+* ranking terceiros
+* bracket
+* calendário
+* páginas grupos
+* widgets jogos
+
+---
+
+# 📌 O FRONTEND DEVE MOSTRAR
+
+✅ grupos A-L
+✅ melhores terceiros
+✅ classificação correta
+✅ round of 32
+✅ bracket expandido
+
+---
+
+# 🔥 ETAPA 10 — DASHBOARD ADMIN
+
+Atualizar:
+
+* criação grupos
+* gestão classificação
+* geração mata-mata
+* jogos eliminatórios
+
+---
+
+# 🔥 ETAPA 11 — DATA PROVIDER
+
+Refatorar completamente:
+
+* standings
+* rankings
+* qualifiers
+* knockout generator
+
+---
+
+# 🔥 ETAPA 12 — MATCH ENGINE
+
+Atualizar:
+
+* geração automática
+* cálculo classificação
+* desempates oficiais FIFA
+
+---
+
+# 🔥 ETAPA 13 — SEO E URLs
+
+Atualizar:
+
+* rotas
+* slugs
+* páginas grupos
+* páginas bracket
+
+---
+
+# 🔥 ETAPA 14 — MIGRAÇÕES MYSQL
+
+Criar migrations necessárias.
+
+---
+
+# 📁 EXEMPLOS
+
+/database/migrations/
+alter_groups_2026.php
+alter_matches_round32.php
+alter_teams_fifa_ranking.php
+
+---
+
+# 🔥 ETAPA 15 — DADOS MOCK E SEEDS
+
+Atualizar:
+
+* 48 seleções
+* 12 grupos
+* bracket correto
+
+---
+
+# 🔥 ETAPA 16 — TESTES OBRIGATÓRIOS
+
+Testar:
+
+✅ classificação grupos
+✅ desempates
+✅ terceiros melhores
+✅ geração 16-avos
+✅ bracket completo
+✅ dashboard
+✅ frontend
+✅ jogos ao vivo
+
+---
+
+# 🚨 IMPORTANTE
+
+NÃO:
+
+* manter lógica antiga
+* usar hacks temporários
+* adaptar parcialmente
+* criar soluções rígidas
+
+O sistema deve ficar:
+✅ totalmente compatível com FIFA 2026.
+
+---
+
+# 🔥 PRIORIDADE ABSOLUTA
+
+A arquitetura inteira deve agora considerar:
+
+```text
+48 seleções
+12 grupos
+32 classificados
+16-avos de final
+```
+
+como padrão oficial do sistema.
+
+---
+
+# ✅ AO FINAL
+
+Mostrar:
+
+1. arquivos alterados
+2. tabelas alteradas
+3. lógica classificação nova
+4. lógica terceiros colocados
+5. geração 16-avos
+6. mudanças frontend
+7. mudanças dashboard
+8. mudanças backend
+9. mudanças MySQL
+10. testes realizados
+11. possíveis riscos restantes
+12. confirmação que sistema está compatível com FIFA 2026

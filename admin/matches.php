@@ -11,9 +11,11 @@ requireAdmin();
 
 // Carregar classes necessárias
 require_once __DIR__ . '/../backend/models/DataProvider.php';
+require_once __DIR__ . '/../backend/config/TournamentConfig.php';
 
 // Inicializar DataProvider
 $dataProvider = new DataProvider();
+$tournamentPhases = TournamentConfig::phases();
 
 // Obter parâmetros da URL
 $action = $_GET['action'] ?? 'list';
@@ -93,30 +95,21 @@ function handleMatchCreate($data, $dataProvider) {
             return ['success' => false, 'error' => 'Os times devem ser diferentes'];
         }
         
+        // Gerar slug para o jogo
+        $slug = 'match-' . (int)$data['equipa_casa_id'] . '-vs-' . (int)$data['equipa_fora_id'] . '-' . time();
+
         // Preparar dados do jogo
         $matchData = [
+            'slug' => $slug,
             'equipa_casa_id' => (int)$data['equipa_casa_id'],
             'equipa_fora_id' => (int)$data['equipa_fora_id'],
             'estadio_id' => (int)$data['estadio_id'],
-            'data' => $data['data_jogo'],
-            'hora' => $data['hora_jogo'],
-            'fase' => $data['fase'] ?? 'grupo',
+            'data_jogo' => $data['data_jogo'],
+            'hora_jogo' => $data['hora_jogo'],
+            'fase' => array_key_exists($data['fase'] ?? 'grupo', TournamentConfig::phases()) ? ($data['fase'] ?? 'grupo') : 'grupo',
             'status' => 'agendado',
-            'resultado' => [
-                'golos_casa' => 0,
-                'golos_fora' => 0
-            ],
-            'eventos' => [],
-            'estatisticas' => [
-                'posse_casa' => 0,
-                'posse_fora' => 0,
-                'remates_casa' => 0,
-                'remates_fora' => 0,
-                'faltas_casa' => 0,
-                'faltas_fora' => 0,
-                'cantos_casa' => 0,
-                'cantos_fora' => 0
-            ]
+            'golos_casa' => 0,
+            'golos_fora' => 0
         ];
         
         $newId = $dataProvider->createMatch($matchData);
@@ -151,18 +144,16 @@ function handleMatchUpdate($id, $data, $dataProvider) {
             'equipa_casa_id' => (int)$data['equipa_casa_id'],
             'equipa_fora_id' => (int)$data['equipa_fora_id'],
             'estadio_id' => (int)$data['estadio_id'],
-            'data' => $data['data_jogo'],
-            'hora' => $data['hora_jogo'],
-            'fase' => $data['fase'] ?? 'grupo',
+            'data_jogo' => $data['data_jogo'],
+            'hora_jogo' => $data['hora_jogo'],
+            'fase' => array_key_exists($data['fase'] ?? 'grupo', TournamentConfig::phases()) ? ($data['fase'] ?? 'grupo') : 'grupo',
             'status' => $data['status'] ?? 'agendado'
         ];
         
         // Atualizar resultado se fornecido
         if (isset($data['golos_casa']) && isset($data['golos_fora'])) {
-            $matchData['resultado'] = [
-                'golos_casa' => (int)$data['golos_casa'],
-                'golos_fora' => (int)$data['golos_fora']
-            ];
+            $matchData['golos_casa'] = (int)$data['golos_casa'];
+            $matchData['golos_fora'] = (int)$data['golos_fora'];
             
             // Se houver resultado, mudar status para terminado
             $matchData['status'] = 'terminado';
@@ -476,7 +467,7 @@ function getStadiumName($stadiums, $id) {
                                         <select name="equipa_casa_id" id="equipa_casa_id" required>
                                             <option value="">Selecione...</option>
                                             <?php foreach ($teams as $team): ?>
-                                                <option value="<?php echo $team['id']; ?>" <?php echo ($match['equipa_casa'] == $team['id']) ? 'selected' : ''; ?>>
+                                                <option value="<?php echo $team['id']; ?>" <?php echo (isset($match['equipa_casa']) && $match['equipa_casa'] == $team['id']) ? 'selected' : ''; ?>>
                                                     <?php echo htmlspecialchars($team['nome']); ?>
                                                 </option>
                                             <?php endforeach; ?>
@@ -488,7 +479,7 @@ function getStadiumName($stadiums, $id) {
                                         <select name="equipa_fora_id" id="equipa_fora_id" required>
                                             <option value="">Selecione...</option>
                                             <?php foreach ($teams as $team): ?>
-                                                <option value="<?php echo $team['id']; ?>" <?php echo ($match['equipa_fora'] == $team['id']) ? 'selected' : ''; ?>>
+                                                <option value="<?php echo $team['id']; ?>" <?php echo (isset($match['equipa_fora']) && $match['equipa_fora'] == $team['id']) ? 'selected' : ''; ?>>
                                                     <?php echo htmlspecialchars($team['nome']); ?>
                                                 </option>
                                             <?php endforeach; ?>
@@ -500,7 +491,7 @@ function getStadiumName($stadiums, $id) {
                                         <select name="estadio_id" id="estadio_id" required>
                                             <option value="">Selecione...</option>
                                             <?php foreach ($stadiums as $stadium): ?>
-                                                <option value="<?php echo $stadium['id']; ?>" <?php echo ($match['estadio'] == $stadium['id']) ? 'selected' : ''; ?>>
+                                                <option value="<?php echo $stadium['id']; ?>" <?php echo (isset($match['estadio']) && $match['estadio'] == $stadium['id']) ? 'selected' : ''; ?>>
                                                     <?php echo htmlspecialchars($stadium['nome']); ?>
                                                 </option>
                                             <?php endforeach; ?>
@@ -510,12 +501,13 @@ function getStadiumName($stadiums, $id) {
                                     <div class="form-group">
                                         <label for="fase">Fase do Torneio</label>
                                         <select name="fase" id="fase">
-                                            <option value="grupo" <?php echo ($match['fase'] ?? '') === 'grupo' ? 'selected' : ''; ?>>Fase de Grupos</option>
-                                            <option value="oitavas" <?php echo ($match['fase'] ?? '') === 'oitavas' ? 'selected' : ''; ?>>Oitavas de Final</option>
-                                            <option value="quartas" <?php echo ($match['fase'] ?? '') === 'quartas' ? 'selected' : ''; ?>>Quartas de Final</option>
-                                            <option value="semi" <?php echo ($match['fase'] ?? '') === 'semi' ? 'selected' : ''; ?>>Semifinais</option>
-                                            <option value="final" <?php echo ($match['fase'] ?? '') === 'final' ? 'selected' : ''; ?>>Final</option>
-                                            <option value="terceiro" <?php echo ($match['fase'] ?? '') === 'terceiro' ? 'selected' : ''; ?>>Disputa de 3º Lugar</option>
+                                            <option value="grupo" <?php echo (isset($match['fase']) && $match['fase'] === 'grupo') ? 'selected' : ''; ?>>Fase de Grupos</option>
+                                            <option value="round_of_32" <?php echo (isset($match['fase']) && $match['fase'] === 'round_of_32') ? 'selected' : ''; ?>>16-avos de Final</option>
+                                            <option value="oitavas" <?php echo (isset($match['fase']) && $match['fase'] === 'oitavas') ? 'selected' : ''; ?>>Oitavas de Final</option>
+                                            <option value="quartas" <?php echo (isset($match['fase']) && $match['fase'] === 'quartas') ? 'selected' : ''; ?>>Quartas de Final</option>
+                                            <option value="semi" <?php echo (isset($match['fase']) && $match['fase'] === 'semi') ? 'selected' : ''; ?>>Semifinais</option>
+                                            <option value="final" <?php echo (isset($match['fase']) && $match['fase'] === 'final') ? 'selected' : ''; ?>>Final</option>
+                                            <option value="terceiro" <?php echo (isset($match['fase']) && $match['fase'] === 'terceiro') ? 'selected' : ''; ?>>Disputa de 3º Lugar</option>
                                         </select>
                                     </div>
                                 </div>
@@ -535,9 +527,9 @@ function getStadiumName($stadiums, $id) {
                                     <div class="form-group">
                                         <label for="status">Status</label>
                                         <select name="status" id="status">
-                                            <option value="agendado" <?php echo ($match['status'] ?? '') === 'agendado' ? 'selected' : ''; ?>>Agendado</option>
-                                            <option value="ao_vivo" <?php echo ($match['status'] ?? '') === 'ao_vivo' ? 'selected' : ''; ?>>Ao Vivo</option>
-                                            <option value="terminado" <?php echo ($match['status'] ?? '') === 'terminado' ? 'selected' : ''; ?>>Terminado</option>
+                                            <option value="agendado" <?php echo (isset($match['status']) && $match['status'] === 'agendado') ? 'selected' : ''; ?>>Agendado</option>
+                                            <option value="ao_vivo" <?php echo (isset($match['status']) && $match['status'] === 'ao_vivo') ? 'selected' : ''; ?>>Ao Vivo</option>
+                                            <option value="terminado" <?php echo (isset($match['status']) && $match['status'] === 'terminado') ? 'selected' : ''; ?>>Terminado</option>
                                         </select>
                                     </div>
 
@@ -726,6 +718,7 @@ function getStadiumName($stadiums, $id) {
         }
 
         .phase-grupo { background: var(--bg-secondary); color: var(--text-secondary); }
+        .phase-round_of_32 { background: rgba(41, 128, 185, 0.1); color: var(--secondary-color); }
         .phase-oitavas { background: rgba(52, 152, 219, 0.1); color: var(--secondary-color); }
         .phase-quartas { background: rgba(142, 68, 173, 0.1); color: var(--info-color); }
         .phase-semi { background: rgba(243, 156, 18, 0.1); color: var(--warning-color); }

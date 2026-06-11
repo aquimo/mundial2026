@@ -1,6 +1,6 @@
 -- =====================================================
 -- Mundial 2026 - Banco de Dados MySQL
--- Estrutura completa para persistência de dados
+-- MASTER SCHEMA OFICIAL - FORMATO FIFA 2026 (48 Seleções)
 -- =====================================================
 
 -- Criar banco de dados
@@ -30,7 +30,8 @@ CREATE TABLE teams (
     nome VARCHAR(100) NOT NULL,
     slug VARCHAR(100) NOT NULL UNIQUE,
     grupo_id INT NOT NULL,
-    treinador VARCHAR(100),
+    treinador VARCHAR(100) DEFAULT NULL,
+    fifa_ranking INT DEFAULT 999,
     titulos_mundial INT DEFAULT 0,
     logo VARCHAR(255),
     descricao TEXT,
@@ -85,11 +86,11 @@ CREATE TABLE matches (
     slug VARCHAR(100) NOT NULL UNIQUE,
     equipa_casa_id INT NOT NULL,
     equipa_fora_id INT NOT NULL,
-    estadio_id INT NOT NULL,
+    estadio_id INT DEFAULT NULL,
     data_jogo DATE NOT NULL,
     hora_jogo TIME NOT NULL,
-    status ENUM('agendado', 'pre_live', 'primeiro_tempo', 'intervalo', 'segundo_tempo', 'prolongamento', 'penalties', 'terminado') DEFAULT 'agendado',
-    fase ENUM('grupo', 'oitavas', 'quartas', 'semi', 'final', 'terceiro') NOT NULL,
+    status ENUM('agendado', 'pre_live', 'primeiro_tempo', 'intervalo', 'segundo_tempo', 'prolongamento', 'penalties', 'terminado', 'suspenso', 'adiado') DEFAULT 'agendado',
+    fase ENUM('grupo', 'round_of_32', 'oitavas', 'quartas', 'semi', 'final', 'terceiro') NOT NULL,
     golos_casa INT DEFAULT 0,
     golos_fora INT DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -113,7 +114,7 @@ CREATE TABLE match_events (
     match_id INT NOT NULL,
     minuto INT NOT NULL,
     minuto_extra INT DEFAULT 0,
-    tipo ENUM('golo', 'golo_contra', 'penalti_golo', 'penalti_falha', 'cartao_amarelo', 'cartao_vermelho', 'substituicao', 'lesao', 'var', 'escanteio', 'defesa', 'fora_de_jogo') NOT NULL,
+    tipo ENUM('golo', 'golo_contra', 'penalti_golo', 'penalti_falha', 'cartao_amarelo', 'segundo_amarelo', 'cartao_vermelho', 'cartao_comissao', 'substituicao', 'lesao', 'var', 'escanteio', 'defesa', 'fora_de_jogo') NOT NULL,
     jogador VARCHAR(100) NOT NULL,
     assistencia VARCHAR(100),
     equipa_id INT NOT NULL,
@@ -162,6 +163,14 @@ CREATE TABLE group_standings (
     golos_marcados INT DEFAULT 0,
     golos_sofridos INT DEFAULT 0,
     saldo INT DEFAULT 0,
+    fair_play_points INT DEFAULT 0,
+    head_to_head_points INT DEFAULT 0,
+    head_to_head_goal_difference INT DEFAULT 0,
+    head_to_head_goals_for INT DEFAULT 0,
+    amarelos INT DEFAULT 0,
+    vermelho_indireto INT DEFAULT 0,
+    vermelho_direto INT DEFAULT 0,
+    cartoes_comissao INT DEFAULT 0,
     aproveitamento DECIMAL(5,2) DEFAULT 0.00,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -367,7 +376,7 @@ SELECT
 FROM group_standings gs
 LEFT JOIN groups g ON gs.grupo_id = g.id
 LEFT JOIN teams t ON gs.team_id = t.id
-ORDER BY gs.grupo_id, gs.pontos DESC, gs.saldo DESC, gs.golos_marcados DESC;
+ORDER BY gs.grupo_id, gs.pontos DESC, gs.head_to_head_points DESC, gs.saldo DESC, gs.golos_marcados DESC;
 
 -- =====================================================
 -- TRIGGERS PARA MANUTENÇÃO AUTOMÁTICA
@@ -407,7 +416,8 @@ DELIMITER ;
 
 -- Inserir grupos
 INSERT INTO groups (nome) VALUES 
-('A'), ('B'), ('C'), ('D'), ('E'), ('F'), ('G'), ('H');
+('A'), ('B'), ('C'), ('D'), ('E'), ('F'), ('G'), ('H'), 
+('I'), ('J'), ('K'), ('L');
 
 -- =====================================================
 -- ÍNDICES ADICIONAIS PARA PERFORMANCE

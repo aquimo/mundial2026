@@ -16,7 +16,7 @@ class TeamRepository extends BaseRepository {
     public function allWithGroup() {
         $sql = "SELECT t.*, g.nome as grupo_nome 
                 FROM teams t 
-                LEFT JOIN groups g ON t.grupo_id = g.id 
+                LEFT JOIN `groups` g ON t.grupo_id = g.id 
                 ORDER BY g.nome, t.nome";
         
         $stmt = $this->executeQuery($sql);
@@ -29,7 +29,7 @@ class TeamRepository extends BaseRepository {
     public function findByGroup($groupId) {
         $sql = "SELECT t.*, g.nome as grupo_nome 
                 FROM teams t 
-                LEFT JOIN groups g ON t.grupo_id = g.id 
+                LEFT JOIN `groups` g ON t.grupo_id = g.id 
                 WHERE t.grupo_id = :grupo_id 
                 ORDER BY t.nome";
         
@@ -43,7 +43,7 @@ class TeamRepository extends BaseRepository {
     public function findByGroupLetter($groupLetter) {
         $sql = "SELECT t.*, g.nome as grupo_nome 
                 FROM teams t 
-                LEFT JOIN groups g ON t.grupo_id = g.id 
+                LEFT JOIN `groups` g ON t.grupo_id = g.id 
                 WHERE g.nome = :grupo_nome 
                 ORDER BY t.nome";
         
@@ -58,7 +58,7 @@ class TeamRepository extends BaseRepository {
         $sql = "SELECT t.*, g.nome as grupo_nome,
                        (SELECT COUNT(*) FROM players p WHERE p.team_id = t.id) as total_jogadores
                 FROM teams t 
-                LEFT JOIN groups g ON t.grupo_id = g.id 
+                LEFT JOIN `groups` g ON t.grupo_id = g.id 
                 WHERE t.id = :id 
                 LIMIT 1";
         
@@ -100,7 +100,7 @@ class TeamRepository extends BaseRepository {
     public function findByTitles($minTitles = 0) {
         $sql = "SELECT t.*, g.nome as grupo_nome 
                 FROM teams t 
-                LEFT JOIN groups g ON t.grupo_id = g.id 
+                LEFT JOIN `groups` g ON t.grupo_id = g.id 
                 WHERE t.titulos_mundial >= :min_titulos 
                 ORDER BY t.titulos_mundial DESC, t.nome";
         
@@ -121,7 +121,7 @@ class TeamRepository extends BaseRepository {
     public function search($term) {
         $sql = "SELECT t.*, g.nome as grupo_nome 
                 FROM teams t 
-                LEFT JOIN groups g ON t.grupo_id = g.id 
+                LEFT JOIN `groups` g ON t.grupo_id = g.id 
                 WHERE t.nome LIKE :term 
                    OR t.treinador LIKE :term 
                    OR t.descricao LIKE :term 
@@ -157,7 +157,7 @@ class TeamRepository extends BaseRepository {
                     (SUM(CASE WHEN m.equipa_casa_id = t.id THEN m.golos_casa ELSE m.golos_fora END) - 
                      SUM(CASE WHEN m.equipa_casa_id = t.id THEN m.golos_fora ELSE m.golos_casa END)) as saldo_gols
                 FROM teams t
-                LEFT JOIN groups g ON t.grupo_id = g.id
+                LEFT JOIN `groups` g ON t.grupo_id = g.id
                 LEFT JOIN matches m ON (m.equipa_casa_id = t.id OR m.equipa_fora_id = t.id) AND m.status = 'terminado'
                 WHERE t.id = :team_id
                 GROUP BY t.id, g.nome";
@@ -319,7 +319,7 @@ class TeamRepository extends BaseRepository {
      */
     public function countByGroup() {
         $sql = "SELECT g.nome as grupo, COUNT(t.id) as total_times
-                FROM groups g
+                FROM `groups` g
                 LEFT JOIN teams t ON g.id = t.grupo_id
                 GROUP BY g.id, g.nome
                 ORDER BY g.nome";

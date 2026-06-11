@@ -96,7 +96,7 @@ class StadiumRepository extends BaseRepository {
                 FROM matches m
                 LEFT JOIN teams tc ON m.equipa_casa_id = tc.id
                 LEFT JOIN teams tf ON m.equipa_fora_id = tf.id
-                LEFT JOIN groups g ON tc.grupo_id = g.id
+                LEFT JOIN `groups` g ON tc.grupo_id = g.id
                 WHERE m.estadio_id = :estadio_id
                 ORDER BY m.data_jogo, m.hora_jogo";
         

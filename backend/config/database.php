@@ -9,6 +9,7 @@ class Database {
     private $username;
     private $password;
     private $conn;
+    private static $instance = null;
 
     public function __construct() {
         // Carregar variáveis do .env
@@ -18,6 +19,20 @@ class Database {
         $this->dbname = $_ENV['DB_NAME'] ?? 'mundial2026';
         $this->username = $_ENV['DB_USER'] ?? 'root';
         $this->password = $_ENV['DB_PASS'] ?? '';
+    }
+
+    public static function getInstance() {
+        if (self::$instance === null) {
+            self::$instance = new self();
+        }
+        return self::$instance;
+    }
+
+    public function getConnection() {
+        if ($this->conn === null) {
+            $this->connect();
+        }
+        return $this->conn;
     }
 
     private function loadEnv() {

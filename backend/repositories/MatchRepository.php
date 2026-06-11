@@ -5,6 +5,7 @@
  */
 
 require_once __DIR__ . '/BaseRepository.php';
+require_once __DIR__ . '/../config/TournamentConfig.php';
 
 class MatchRepository extends BaseRepository {
     
@@ -23,7 +24,7 @@ class MatchRepository extends BaseRepository {
                 LEFT JOIN teams tc ON m.equipa_casa_id = tc.id
                 LEFT JOIN teams tf ON m.equipa_fora_id = tf.id
                 LEFT JOIN stadiums e ON m.estadio_id = e.id
-                LEFT JOIN groups g ON tc.grupo_id = g.id
+                LEFT JOIN `groups` g ON tc.grupo_id = g.id
                 ORDER BY m.data_jogo, m.hora_jogo";
         
         $stmt = $this->executeQuery($sql);
@@ -43,7 +44,7 @@ class MatchRepository extends BaseRepository {
                 LEFT JOIN teams tc ON m.equipa_casa_id = tc.id
                 LEFT JOIN teams tf ON m.equipa_fora_id = tf.id
                 LEFT JOIN stadiums e ON m.estadio_id = e.id
-                LEFT JOIN groups g ON tc.grupo_id = g.id
+                LEFT JOIN `groups` g ON tc.grupo_id = g.id
                 WHERE m.id = :id
                 LIMIT 1";
         
@@ -155,7 +156,7 @@ class MatchRepository extends BaseRepository {
                 LEFT JOIN teams tc ON m.equipa_casa_id = tc.id
                 LEFT JOIN teams tf ON m.equipa_fora_id = tf.id
                 LEFT JOIN stadiums e ON m.estadio_id = e.id
-                LEFT JOIN groups g ON tc.grupo_id = g.id
+                LEFT JOIN `groups` g ON tc.grupo_id = g.id
                 WHERE g.nome = :grupo_nome
                 ORDER BY m.data_jogo, m.hora_jogo";
         
@@ -242,6 +243,9 @@ class MatchRepository extends BaseRepository {
         // Valores padrão
         $data['status'] = $data['status'] ?? 'agendado';
         $data['fase'] = $data['fase'] ?? 'grupo';
+        if (!array_key_exists($data['fase'], TournamentConfig::phases())) {
+            throw new Exception('Fase do torneio invalida');
+        }
         $data['golos_casa'] = $data['golos_casa'] ?? 0;
         $data['golos_fora'] = $data['golos_fora'] ?? 0;
         $data['created_at'] = date('Y-m-d H:i:s');

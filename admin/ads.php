@@ -78,6 +78,7 @@ $error = '';
 switch ($action) {
     case 'create':
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $result = handleAdCreate($_POST, $adRepository);
             if ($result['success']) {
                 $message = 'Anúncio criado com sucesso!';
                 $action = 'list';
@@ -89,6 +90,7 @@ switch ($action) {
         
     case 'edit':
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $result = handleAdUpdate($id, $_POST, $adRepository);
             if ($result['success']) {
                 $message = 'Anúncio atualizado com sucesso!';
                 $action = 'list';

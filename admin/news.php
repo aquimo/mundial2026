@@ -409,18 +409,13 @@ function getCategoryStats($news) {
                         <span>Jogadores</span>
                     </a>
                 </li>
-                <li>
+                <!-- <li>
                     <a href="groups.php">
                         <i class="fas fa-layer-group"></i>
                         <span>Grupos</span>
                     </a>
                 </li>
-                <li>
-                    <a href="stadiums.php">
-                        <i class="fas fa-stadium"></i>
-                        <span>Estádios</span>
-                    </a>
-                </li>
+                <li><a href="stadiums.php"><i class="fas fa-university"></i><span>Estádios</span></a></li>
                 <li class="active">
                     <a href="news.php">
                         <i class="fas fa-newspaper"></i>

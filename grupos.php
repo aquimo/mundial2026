@@ -17,6 +17,7 @@ require_once BACKEND_PATH . '/config/config.php';
 
 // Carregar DataProvider
 require_once BACKEND_PATH . '/models/DataProvider.php';
+require_once BACKEND_PATH . '/config/TournamentConfig.php';
 
 // Verificar se é uma requisição de API
 if (strpos($_SERVER['REQUEST_URI'], '/api/') !== false) {
@@ -27,6 +28,7 @@ if (strpos($_SERVER['REQUEST_URI'], '/api/') !== false) {
 // Carregar dados dinâmicos
 $dataProvider = new DataProvider();
 $allStandings = $dataProvider->getAllStandings();
+$bestThirds = $dataProvider->getBestThirdPlacedTeams();
 $teams = $dataProvider->getTeams();
 ?>
 <!DOCTYPE html>
@@ -114,10 +116,10 @@ $teams = $dataProvider->getTeams();
                                     </thead>
                                     <tbody>
                                         <?php foreach ($standings as $index => $team): ?>
-                                            <tr class="<?php echo $index < 2 ? 'qualified' : ''; ?>">
+                                            <tr class="<?php echo $index < 2 ? 'qualified' : ($index === 2 ? 'third-place' : ''); ?>">
                                                 <td class="position"><?php echo $index + 1; ?></td>
                                                 <td class="team-name">
-                                                    <span class="team-logo"><?php echo $team['selecao_nome']; ?></span>
+                                                    <span class="team-logo"><?php echo htmlspecialchars($team['team_nome'] ?? $team['selecao_nome'] ?? 'Selecao'); ?></span>
                                                 </td>
                                                 <td class="points"><?php echo $team['pontos']; ?></td>
                                                 <td><?php echo $team['jogos']; ?></td>
@@ -135,8 +137,8 @@ $teams = $dataProvider->getTeams();
                             
                             <div class="group-footer">
                                 <div class="qualification-info">
-                                    <span class="qualified">✅ Classificados (1° e 2°)</span>
-                                    <span class="third-place">🔄 Terceiros (melhores)</span>
+                                    <span class="qualified">Classificados diretos (1o e 2o)</span>
+                                    <span class="third-place">Terceiro disputa ranking geral</span>
                                 </div>
                             </div>
                         </div>
@@ -152,11 +154,11 @@ $teams = $dataProvider->getTeams();
                 <div class="rules-grid">
                     <div class="rule-card">
                         <h3>🏆 Classificação Automática</h3>
-                        <p>Os 2 primeiros de cada grupo se classificam para as oitavas de final.</p>
+                        <p>Os 2 primeiros de cada grupo se classificam para os 16-avos de final.</p>
                     </div>
                     <div class="rule-card">
                         <h3>🔄 Terceiros Colocados</h3>
-                        <p>Os 4 melhores terceiros colocados também se classificam.</p>
+                        <p>Os 8 melhores terceiros colocados também se classificam.</p>
                     </div>
                     <div class="rule-card">
                         <h3>📊 Critérios de Desempate</h3>
@@ -176,15 +178,15 @@ $teams = $dataProvider->getTeams();
                         <div class="stat-label">Seleções</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number">8</div>
+                        <div class="stat-number"><?php echo TournamentConfig::GROUP_COUNT; ?></div>
                         <div class="stat-label">Grupos</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number">16</div>
+                        <div class="stat-number"><?php echo TournamentConfig::TOTAL_KNOCKOUT_QUALIFIERS; ?></div>
                         <div class="stat-label">Classificados</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number">48</div>
+                        <div class="stat-number">72</div>
                         <div class="stat-label">Jogos na Fase de Grupos</div>
                     </div>
                 </div>

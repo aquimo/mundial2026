@@ -30,6 +30,11 @@ class StandingsEngine {
                 'goals_against' => 0,
                 'goal_difference' => 0,
                 'points' => 0,
+                'fair_play_points' => 0,
+                'fifa_ranking' => $team['fifa_ranking'] ?? 999,
+                'head_to_head_points' => 0,
+                'head_to_head_goal_difference' => 0,
+                'head_to_head_goals_for' => 0,
                 'win_percentage' => 0,
                 'form' => [], // últimos 5 jogos
                 'home_record' => ['wins' => 0, 'draws' => 0, 'losses' => 0, 'goals' => 0],
@@ -53,6 +58,9 @@ class StandingsEngine {
             }
         }
         
+        // Calcular métricas de confronto direto (H2H) para desempate
+        self::calculateH2HMetrics($table, $matches);
+
         // Calcular estatísticas adicionais
         foreach ($table as &$teamStats) {
             self::calculateAdditionalStats($teamStats);
@@ -171,34 +179,16 @@ class StandingsEngine {
      * Ordenar classificação por critérios FIFA
      */
     private static function sortStandings($table) {
-        // Critérios de ordenação:
-        // 1. Pontos
-        // 2. Saldo de gols
-        // 3. Gols marcados
-        // 4. Confronto direto (preparado para implementação futura)
-        // 5. Fair play (preparado para implementação futura)
-        
         uasort($table, function($a, $b) {
-            // 1. Pontos
-            if ($a['points'] != $b['points']) {
-                return $b['points'] - $a['points'];
-            }
-            
-            // 2. Saldo de gols
-            if ($a['goal_difference'] != $b['goal_difference']) {
-                return $b['goal_difference'] - $a['goal_difference'];
-            }
-            
-            // 3. Gols marcados
-            if ($a['goals_for'] != $b['goals_for']) {
-                return $b['goals_for'] - $a['goals_for'];
-            }
-            
-            // 4. Aproveitamento (desempate adicional)
-            if ($a['win_percentage'] != $b['win_percentage']) {
-                return $b['win_percentage'] - $a['win_percentage'];
-            }
-            
+            // Critérios FIFA 2026 (Ordem solicitada)
+            if ($a['points'] !== $b['points']) return $b['points'] <=> $a['points'];
+            if ($a['head_to_head_points'] !== $b['head_to_head_points']) return $b['head_to_head_points'] <=> $a['head_to_head_points'];
+            if ($a['head_to_head_goal_difference'] !== $b['head_to_head_goal_difference']) return $b['head_to_head_goal_difference'] <=> $a['head_to_head_goal_difference'];
+            if ($a['head_to_head_goals_for'] !== $b['head_to_head_goals_for']) return $b['head_to_head_goals_for'] <=> $a['head_to_head_goals_for'];
+            if ($a['goal_difference'] !== $b['goal_difference']) return $b['goal_difference'] <=> $a['goal_difference'];
+            if ($a['goals_for'] !== $b['goals_for']) return $b['goals_for'] <=> $a['goals_for'];
+            if ($a['fair_play_points'] !== $b['fair_play_points']) return $a['fair_play_points'] <=> $b['fair_play_points'];
+            if ($a['fifa_ranking'] !== $b['fifa_ranking']) return $a['fifa_ranking'] <=> $b['fifa_ranking'];
             return 0;
         });
         
